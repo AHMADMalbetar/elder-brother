@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&amp;family=Tajawal:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#614800",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-background": "#e6e1e2",
+                        "text-primary": "#FFFFFF",
+                        "on-secondary-container": "#cdb092",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "tertiary-fixed": "#e5e2e1",
+                        "primary": "#fbd480",
+                        "on-primary-fixed-variant": "#5b4300",
+                        "error-container": "#93000a",
+                        "outline-variant": "#4d4638",
+                        "on-surface": "#e6e1e2",
+                        "surface-variant": "#363435",
+                        "on-secondary-fixed-variant": "#58432b",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#323031",
+                        "outline": "#998f7f",
+                        "secondary-fixed": "#fdddbd",
+                        "surface-dim": "#141314",
+                        "surface-container-low": "#1c1b1c",
+                        "background": "#141314",
+                        "surface": "#141314",
+                        "on-secondary": "#3f2d17",
+                        "inverse-surface": "#e6e1e2",
+                        "surface-container-high": "#2b292b",
+                        "success": "#4CAF50",
+                        "on-primary": "#3f2e00",
+                        "warning": "#FF9800",
+                        "inverse-primary": "#765a11",
+                        "tertiary-container": "#bebcbc",
+                        "surface-tint": "#e7c270",
+                        "on-tertiary-container": "#4c4c4b",
+                        "text-secondary": "#B3B3B3",
+                        "primary-fixed": "#ffdf9d",
+                        "primary-fixed-dim": "#e7c270",
+                        "gold-border-30": "rgba(221, 184, 103, 0.3)",
+                        "error": "#F44336",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface-bright": "#3a393a",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#281805",
+                        "secondary": "#e0c1a2",
+                        "on-tertiary": "#313030",
+                        "secondary-fixed-dim": "#e0c1a2",
+                        "primary-container": "#ddb867",
+                        "tertiary": "#dad8d7",
+                        "surface-container-lowest": "#0f0e0f",
+                        "on-surface-variant": "#d0c5b3",
+                        "on-primary-fixed": "#251a00",
+                        "secondary-container": "#58432b",
+                        "surface-container-highest": "#363435",
+                        "surface-container": "#211f20"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "list-item-min-height": "72px",
+                        "touch-target": "48px",
+                        "gutter": "16px",
+                        "card-padding": "16px",
+                        "screen-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Tajawal"],
+                        "display-lg": ["Cairo"],
+                        "label-lg": ["Tajawal"],
+                        "display-md": ["Cairo"],
+                        "body-md": ["Tajawal"],
+                        "label-sm": ["Tajawal"],
+                        "headline-md": ["Cairo"],
+                        "body-lg": ["Tajawal"],
+                        "title-lg": ["Tajawal"],
+                        "headline-lg": ["Cairo"]
+                    },
+                    "fontSize": {
+                        "title-md": ["20px", {"lineHeight": "30px", "fontWeight": "700"}],
+                        "display-lg": ["40px", {"lineHeight": "44.8px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "21px", "fontWeight": "300"}],
+                        "display-md": ["35px", {"lineHeight": "40.25px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "20.8px", "fontWeight": "400"}],
+                        "label-sm": ["10px", {"lineHeight": "13px", "fontWeight": "300"}],
+                        "headline-md": ["23px", {"lineHeight": "29.44px", "fontWeight": "400"}],
+                        "body-lg": ["17px", {"lineHeight": "23.8px", "fontWeight": "500"}],
+                        "title-lg": ["22px", {"lineHeight": "27.94px", "fontWeight": "700"}],
+                        "headline-lg": ["25px", {"lineHeight": "31.25px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        body {
+            background-color: #0D0C0D; /* Precise solid dark black as requested */
+            overflow: hidden;
+        }
+
+        .gold-glow {
+            filter: drop-shadow(0 0 25px rgba(251, 212, 128, 0.25));
+        }
+
+        .loading-ring {
+            width: 32px;
+            height: 32px;
+            border: 2px solid rgba(251, 212, 128, 0.1);
+            border-top: 2px solid #fbd480;
+            border-radius: 50%;
+            animation: spin 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1.2s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-pulse {
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(251, 212, 128, 0.15)); }
+            50% { transform: scale(1.02); filter: drop-shadow(0 0 35px rgba(251, 212, 128, 0.35)); }
+        }
+
+        /* RTL Specific Spacing/Fixes */
+        [dir="rtl"] .tracking-widest-rtl {
+            letter-spacing: 0.1em;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center h-screen w-full select-none">
+<!-- Splash Content Wrapper -->
+<div class="flex flex-col items-center justify-center flex-grow fade-in">
+<!-- Center Logo: 150dp equivalent in screen space -->
+<div class="relative mb-12 logo-pulse">
+<img alt="Elder Brother App Logo" class="w-[150px] h-auto gold-glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4A5baqLjC-bski5SucKSBwe_4twr0LQF4rVFsRP20FnhSKMY1G_uF-NGE8-h4DsTOo30TaD2RWxYn7ZNhyXeAhzmMMqec4juU_WX7pgOzqeYVfOhNnqUwuYoCAFJpaK8S9l4z7CuHxXr_IyGHIaUFKKfx5lBC6kDC03q2pNP8Wo8-mNISGEfXPWhXJOYUkY_8hM8qdZE8RYQqQZM6qXuWrNYSk3Zmg8HG7MW3OQL_JBgE3taWa6Zn8KHr7GCbHHenkQ"/>
+</div>
+<!-- Headline Branding -->
+<!-- Based on JSON: style_brand_logo command "font-display-md text-display-md font-bold text-primary" -->
+<h1 class="font-display-md text-display-md font-bold text-primary tracking-widest-rtl mb-2">
+            ELDER BROTHER
+        </h1>
+<!-- Subtext/Identity from Guidance: "Elite Mentorship Program" -->
+<p class="font-label-lg text-label-lg text-secondary opacity-60 tracking-[0.2em] uppercase">
+            Elite Mentorship
+        </p>
+</div>
+<!-- Bottom Loading Indicator -->
+<div class="pb-24 fade-in" style="animation-delay: 0.4s;">
+<div class="loading-ring"></div>
+</div>
+<!-- Decorative Atmospheric Layer (Quiet Luxury) -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden">
+<!-- Subtle radial vignette to maintain the deep black core -->
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(251,212,128,0.03)_0%,rgba(13,12,13,1)_70%)]"></div>
+</div>
+<script>
+        // Micro-interaction: Subtle interaction on click/touch to hint at premium responsiveness
+        document.body.addEventListener('click', () => {
+            const logo = document.querySelector('img');
+            logo.style.transition = 'transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            logo.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                logo.style.transform = 'scale(1)';
+            }, 400);
+        });
+
+        // Simulate app readiness transition logic (aesthetic only for splash)
+        window.addEventListener('load', () => {
+            console.log("Elder Brother Environment Initialized...");
+        });
+    </script>
+</body></html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&amp;family=Tajawal:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#614800",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-background": "#e6e1e2",
+                        "text-primary": "#FFFFFF",
+                        "on-secondary-container": "#cdb092",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "tertiary-fixed": "#e5e2e1",
+                        "primary": "#fbd480",
+                        "on-primary-fixed-variant": "#5b4300",
+                        "error-container": "#93000a",
+                        "outline-variant": "#4d4638",
+                        "on-surface": "#e6e1e2",
+                        "surface-variant": "#363435",
+                        "on-secondary-fixed-variant": "#58432b",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#323031",
+                        "outline": "#998f7f",
+                        "secondary-fixed": "#fdddbd",
+                        "surface-dim": "#141314",
+                        "surface-container-low": "#1c1b1c",
+                        "background": "#0D0C0D",
+                        "surface": "#141314",
+                        "on-secondary": "#3f2d17",
+                        "inverse-surface": "#e6e1e2",
+                        "surface-container-high": "#2b292b",
+                        "success": "#4CAF50",
+                        "on-primary": "#3f2e00",
+                        "warning": "#FF9800",
+                        "inverse-primary": "#765a11",
+                        "tertiary-container": "#bebcbc",
+                        "surface-tint": "#e7c270",
+                        "on-tertiary-container": "#4c4c4b",
+                        "text-secondary": "#B3B3B3",
+                        "primary-fixed": "#ffdf9d",
+                        "primary-fixed-dim": "#e7c270",
+                        "gold-border-30": "rgba(221, 184, 103, 0.3)",
+                        "error": "#F44336",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface-bright": "#3a393a",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#281805",
+                        "secondary": "#e0c1a2",
+                        "on-tertiary": "#313030",
+                        "secondary-fixed-dim": "#e0c1a2",
+                        "primary-container": "#ddb867",
+                        "tertiary": "#dad8d7",
+                        "surface-container-lowest": "#0f0e0f",
+                        "on-surface-variant": "#d0c5b3",
+                        "on-primary-fixed": "#251a00",
+                        "secondary-container": "#58432b",
+                        "surface-container-highest": "#363435",
+                        "surface-container": "#211f20"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "list-item-min-height": "72px",
+                        "touch-target": "48px",
+                        "gutter": "16px",
+                        "card-padding": "16px",
+                        "screen-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Tajawal"],
+                        "display-lg": ["Cairo"],
+                        "label-lg": ["Tajawal"],
+                        "display-md": ["Cairo"],
+                        "body-md": ["Tajawal"],
+                        "label-sm": ["Tajawal"],
+                        "headline-md": ["Cairo"],
+                        "body-lg": ["Tajawal"],
+                        "title-lg": ["Tajawal"],
+                        "headline-lg": ["Cairo"]
+                    },
+                    "fontSize": {
+                        "title-md": ["20px", {"lineHeight": "30px", "fontWeight": "700"}],
+                        "display-lg": ["40px", {"lineHeight": "44.8px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "21px", "fontWeight": "300"}],
+                        "display-md": ["35px", {"lineHeight": "40.25px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "20.8px", "fontWeight": "400"}],
+                        "label-sm": ["10px", {"lineHeight": "13px", "fontWeight": "300"}],
+                        "headline-md": ["23px", {"lineHeight": "29.44px", "fontWeight": "400"}],
+                        "body-lg": ["17px", {"lineHeight": "23.8px", "fontWeight": "500"}],
+                        "title-lg": ["22px", {"lineHeight": "27.94px", "fontWeight": "700"}],
+                        "headline-lg": ["25px", {"lineHeight": "31.25px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .gold-shadow {
+            box-shadow: 0 12px 24px -8px rgba(221, 184, 103, 0.15);
+        }
+
+        .input-glow:focus-within {
+            box-shadow: 0 0 12px rgba(221, 184, 103, 0.2);
+            border-color: #fbd480;
+        }
+
+        .ripple-btn:active {
+            transform: scale(0.96);
+            transition: transform 0.1s ease;
+        }
+
+        /* Ambient Glow effect for background */
+        .ambient-glow {
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle at 50% 0%, rgba(221, 184, 103, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col items-center justify-center p-gutter relative overflow-hidden">
+<!-- Ambient Background Layer -->
+<div class="ambient-glow"></div>
+<main class="w-full max-w-md z-10 flex flex-col items-center">
+<!-- Top Logo Section -->
+<div class="mb-10 text-center animate-fade-in">
+<img alt="Elder Brother Logo" class="w-[80px] h-auto mx-auto object-contain drop-shadow-[0_0_15px_rgba(221,184,103,0.3)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQXpcJaV1afQAWYTnQMftwasbuRJGc4ufIF-PQJ6HVZ5YNSsDXLutnETxabqLn0zJK_Lsr4F44yZ8spaeo9gnc5XKJEgbTkm6DTlor5p0Lvoyo-4lQ1xW-ofDv8JMUg8neQkJhzkABw0Ee29TbmsgXWKcQ2Tvuve5qFnMJpV2prm9uurCLHGeVbh0n1e4rzSIs9dzLMWGthurxfNcs-o4w4j84QfZtvZ8eK5wqmX2e5y0Zmq9zY9FewbcF7QF320AUfg"/>
+</div>
+<!-- Header Typography -->
+<div class="text-center mb-10 space-y-2">
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-wide">أهلاً بك مجدداً</h1>
+<p class="font-body-md text-text-secondary">سجل دخولك للمتابعة في رحلتك التعليمية</p>
+</div>
+<!-- Login Form Card -->
+<form class="w-full space-y-6" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="block font-label-lg text-on-surface-variant px-1" for="email">البريد الإلكتروني</label>
+<div class="relative group input-glow border border-secondary-container bg-surface-container rounded-xl transition-all duration-300">
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</div>
+<input class="block w-full pr-12 pl-4 py-4 bg-transparent border-none focus:ring-0 text-on-surface font-body-md placeholder-outline-variant" id="email" placeholder="example@elderbrother.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<label class="block font-label-lg text-on-surface-variant px-1" for="password">كلمة المرور</label>
+<div class="relative group input-glow border border-secondary-container bg-surface-container rounded-xl transition-all duration-300">
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<input class="block w-full pr-12 pl-12 py-4 bg-transparent border-none focus:ring-0 text-on-surface font-body-md placeholder-outline-variant" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute inset-y-0 left-0 pl-4 flex items-center text-outline hover:text-primary transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined text-[20px]" id="password-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Forgot Password -->
+<div class="flex justify-start px-1">
+<a class="font-label-lg text-primary hover:text-primary-fixed-dim transition-colors" href="#">نسيت كلمة المرور؟</a>
+</div>
+<!-- Primary Action Button -->
+<button class="ripple-btn w-full py-4 bg-primary-container text-on-primary font-title-md rounded-xl gold-shadow hover:bg-primary transition-all duration-300 flex items-center justify-center gap-2 group" type="submit">
+<span class="material-symbols-outlined group-hover:-translate-x-1 transition-transform">login</span>
+                تسجيل الدخول
+            </button>
+</form>
+<!-- Footer Navigation -->
+<div class="mt-12 text-center">
+<p class="font-body-md text-text-secondary">
+                ليس لديك حساب؟ 
+                <a class="text-primary font-title-md hover:underline decoration-primary-fixed underline-offset-4 mr-1" href="#">سجل الآن</a>
+</p>
+</div>
+</main>
+<!-- Simple Script for Interactions -->
+<script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const passwordIcon = document.getElementById('password-icon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                passwordIcon.innerText = 'visibility_off';
+            } else {
+                passwordInput.type = 'password';
+                passwordIcon.innerText = 'visibility';
+            }
+        }
+
+        // Add subtle animation on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.animate-fade-in');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    el.style.transition = 'all 0.6s ease-out';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+<!-- Background Decorative Elements -->
+<div class="fixed bottom-0 right-0 w-64 h-64 bg-primary-container opacity-[0.03] blur-[100px] pointer-events-none rounded-full -mb-32 -mr-32"></div>
+<div class="fixed top-1/4 left-0 w-48 h-48 bg-secondary-container opacity-[0.02] blur-[80px] pointer-events-none rounded-full -ml-24"></div>
+</body></html>

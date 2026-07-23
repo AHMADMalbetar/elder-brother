@@ -1,0 +1,246 @@
+<!DOCTYPE html><html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;800&amp;family=Tajawal:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "success": "#4CAF50",
+                    "on-primary-fixed-variant": "#5b4300",
+                    "surface-variant": "#363435",
+                    "surface-tint": "#e7c270",
+                    "outline": "#998f7f",
+                    "on-error-container": "#ffdad6",
+                    "on-surface-variant": "#d0c5b3",
+                    "tertiary": "#dad8d7",
+                    "on-secondary-fixed-variant": "#58432b",
+                    "background": "#141314",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "surface": "#141314",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "on-error": "#690005",
+                    "inverse-surface": "#e6e1e2",
+                    "warning": "#FF9800",
+                    "outline-variant": "#4d4638",
+                    "inverse-primary": "#765a11",
+                    "text-primary": "#FFFFFF",
+                    "on-surface": "#e6e1e2",
+                    "secondary": "#e0c1a2",
+                    "on-secondary": "#3f2d17",
+                    "inverse-on-surface": "#323031",
+                    "surface-container-highest": "#363435",
+                    "secondary-fixed-dim": "#e0c1a2",
+                    "on-primary": "#3f2e00",
+                    "on-primary-container": "#614800",
+                    "surface-container": "#211f20",
+                    "gold-border-30": "rgba(221, 184, 103, 0.3)",
+                    "primary-fixed-dim": "#e7c270",
+                    "error-container": "#93000a",
+                    "surface-dim": "#141314",
+                    "primary-container": "#ddb867",
+                    "primary": "#fbd480",
+                    "text-secondary": "#B3B3B3",
+                    "surface-container-lowest": "#0f0e0f",
+                    "on-secondary-container": "#cdb092",
+                    "surface-bright": "#3a393a",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "surface-container-high": "#2b292b",
+                    "on-primary-fixed": "#251a00",
+                    "on-tertiary": "#313030",
+                    "secondary-container": "#58432b",
+                    "tertiary-fixed": "#e5e2e1",
+                    "tertiary-container": "#bebcbc",
+                    "on-tertiary-container": "#4c4c4b",
+                    "secondary-fixed": "#fdddbd",
+                    "on-background": "#e6e1e2",
+                    "on-secondary-fixed": "#281805",
+                    "primary-fixed": "#ffdf9d",
+                    "error": "#F44336",
+                    "surface-container-low": "#1c1b1c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "touch-target": "48px",
+                    "card-padding": "16px",
+                    "screen-margin": "24px",
+                    "gutter": "16px",
+                    "list-item-min-height": "72px"
+            },
+            "fontFamily": {
+                    "display-md": ["Cairo"],
+                    "body-md": ["Tajawal"],
+                    "display-lg": ["Cairo"],
+                    "headline-md": ["Cairo"],
+                    "title-md": ["Tajawal"],
+                    "body-lg": ["Tajawal"],
+                    "title-lg": ["Tajawal"],
+                    "label-sm": ["Tajawal"],
+                    "label-lg": ["Tajawal"],
+                    "headline-lg": ["Cairo"]
+            },
+            "fontSize": {
+                    "display-md": ["35px", {"lineHeight": "40.25px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "20.8px", "fontWeight": "400"}],
+                    "display-lg": ["40px", {"lineHeight": "44.8px", "fontWeight": "400"}],
+                    "headline-md": ["23px", {"lineHeight": "29.44px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "30px", "fontWeight": "700"}],
+                    "body-lg": ["17px", {"lineHeight": "23.8px", "fontWeight": "500"}],
+                    "title-lg": ["22px", {"lineHeight": "27.94px", "fontWeight": "700"}],
+                    "label-sm": ["10px", {"lineHeight": "13px", "fontWeight": "300"}],
+                    "label-lg": ["14px", {"lineHeight": "21px", "fontWeight": "300"}],
+                    "headline-lg": ["25px", {"lineHeight": "31.25px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #141314; margin: 0; padding: 0; overflow: hidden; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        /* QR Frame Animation */
+        @keyframes scan {
+            0% { transform: translateY(0); opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { transform: translateY(250px); opacity: 0.2; }
+        }
+        .scan-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #fbd480, transparent);
+            box-shadow: 0 0 15px #fbd480;
+            animation: scan 2.5s ease-in-out infinite;
+        }
+
+        /* Pulsing corner brackets */
+        @keyframes pulse-border {
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 2px #fbd480); }
+            50% { opacity: 0.6; filter: drop-shadow(0 0 8px #fbd480); }
+        }
+        .corner-bracket { animation: pulse-border 2s infinite ease-in-out; }
+
+        /* Smooth Fade In */
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Custom Clip Path for Scanner Overlay */
+        .scanner-overlay {
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            mask-image: linear-gradient(black, black), linear-gradient(black, black);
+            mask-size: 100% 100%, 250px 250px;
+            mask-position: center center, center center;
+            mask-repeat: no-repeat, no-repeat;
+            mask-composite: exclude;
+            -webkit-mask-composite: xor;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen flex flex-col relative">
+<!-- Mock Camera Background -->
+<div class="absolute inset-0 z-0 bg-cover bg-center transition-transform duration-[20s] scale-110 ease-linear" data-alt="A blurred high-resolution background of a professional modern academic lecture hall with subtle mahogany wood textures and soft amber lighting. The scene creates a sense of academic prestige and depth, with a shallow focus effect that looks like a high-end camera lens. The palette consists of deep shadows and warm highlights, aligning with the Elder Brother brand identity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAn1bFbDqSkZfnizCxwPhaREucDJb4H5Z1M4t3b25VoaaKNT3A0z-jsXcm_GREmK6Yd22lirVrOz2ru8dKZJeWIWd0wWh1L3GD_kcgHPcEfehtH4WyBgEpEGx0Rg8yEHpW8yy3uuEFze6MYNWaGaUulwp57J79d0odyDt2Yu7T3y2dkN_vlvHcbNBrRnKcqkcuGbOADpYXYma9sVBdDi91CAm5Xt12traj2FaLVGtvHRgi1oRd6-HmV')">
+</div>
+<!-- Scanner UI Overlay -->
+<div class="absolute inset-0 z-10 scanner-overlay"></div>
+<!-- Content Layer -->
+<div class="relative z-20 flex flex-col h-full">
+<!-- Header -->
+<header class="flex justify-between items-center px-screen-margin py-8 w-full">
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container/40 backdrop-blur-md text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined">close</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg-mobile text-primary tracking-tight">ماسح الرمز</h1>
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container/40 backdrop-blur-md text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95 duration-200" id="flash-toggle">
+<span class="material-symbols-outlined">flash_on</span>
+</button>
+</header>
+<!-- Main Scanning Area -->
+<main class="flex-grow flex flex-col items-center justify-center px-screen-margin mb-24">
+<div class="relative w-[250px] h-[250px]">
+<!-- Gold Corner Brackets -->
+<!-- Top Right -->
+<div class="corner-bracket absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-primary rounded-tr-lg"></div>
+<!-- Top Left -->
+<div class="corner-bracket absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-primary rounded-tl-lg"></div>
+<!-- Bottom Right -->
+<div class="corner-bracket absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-primary rounded-br-lg"></div>
+<!-- Bottom Left -->
+<div class="corner-bracket absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-primary rounded-bl-lg"></div>
+<!-- Scanning Animation Line -->
+<div class="scan-line absolute w-full z-30"></div>
+<!-- Inner Border hint -->
+<div class="absolute inset-0 border border-gold-border-30 rounded-lg"></div>
+</div>
+<!-- Instruction Text -->
+<div class="mt-12 text-center fade-in">
+<p class="font-title-md text-title-md text-white mb-2">ضع رمز QR داخل الإطار</p>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[280px]">سيتم التعرف على الرمز تلقائيًا لفتح المحتوى التعليمي الخاص بك</p>
+</div>
+</main>
+<!-- Footer Actions -->
+<footer class="fixed bottom-32 w-full flex flex-col items-center gap-6 px-screen-margin">
+<button class="flex items-center gap-3 bg-surface-container/80 backdrop-blur-xl border border-gold-border-30 px-8 py-3 rounded-full hover:bg-surface-container-highest transition-all group active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">photo_library</span>
+<span class="font-title-md text-title-md text-primary">اختر من المعرض</span>
+</button>
+</footer>
+<!-- Bottom Navigation Shell (Consistent with App Navigation) -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 h-[72px] bg-surface-container-lowest shadow-[0_-4px_20px_rgba(221,184,103,0.1)] rounded-t-xl"><a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-sm text-label-sm">دوراتي</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">download</span>
+<span class="font-label-sm text-label-sm">التنزيلات</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-primary rounded-xl px-4 py-1" href="#">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-label-sm text-label-sm">ماسح QR</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">حسابي</span>
+</a></nav>
+</div>
+<!-- Script for simple UI interactions -->
+<script>
+        const flashBtn = document.getElementById('flash-toggle');
+        let isFlashOn = false;
+
+        flashBtn.addEventListener('click', () => {
+            isFlashOn = !isFlashOn;
+            const icon = flashBtn.querySelector('.material-symbols-outlined');
+            if (isFlashOn) {
+                icon.textContent = 'flash_off';
+                flashBtn.classList.add('bg-primary', 'text-on-primary');
+                flashBtn.classList.remove('bg-surface-container/40', 'text-on-surface');
+            } else {
+                icon.textContent = 'flash_on';
+                flashBtn.classList.remove('bg-primary', 'text-on-primary');
+                flashBtn.classList.add('bg-surface-container/40', 'text-on-surface');
+            }
+        });
+
+        // Prevent layout shifts on mobile
+        window.addEventListener('resize', () => {
+            let vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        });
+    </script>
+
+
+
+</body></html>

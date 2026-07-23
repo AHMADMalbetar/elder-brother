@@ -1,0 +1,283 @@
+<!DOCTYPE html><html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Elder Brother - Academic Years</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&amp;family=Tajawal:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#614800",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "on-background": "#e6e1e2",
+                        "text-primary": "#FFFFFF",
+                        "on-secondary-container": "#cdb092",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "tertiary-fixed": "#e5e2e1",
+                        "primary": "#fbd480",
+                        "on-primary-fixed-variant": "#5b4300",
+                        "error-container": "#93000a",
+                        "outline-variant": "#4d4638",
+                        "on-surface": "#e6e1e2",
+                        "surface-variant": "#363435",
+                        "on-secondary-fixed-variant": "#58432b",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#323031",
+                        "outline": "#998f7f",
+                        "secondary-fixed": "#fdddbd",
+                        "surface-dim": "#141314",
+                        "surface-container-low": "#1c1b1c",
+                        "background": "#141314",
+                        "surface": "#141314",
+                        "on-secondary": "#3f2d17",
+                        "inverse-surface": "#e6e1e2",
+                        "surface-container-high": "#2b292b",
+                        "success": "#4CAF50",
+                        "on-primary": "#3f2e00",
+                        "warning": "#FF9800",
+                        "inverse-primary": "#765a11",
+                        "tertiary-container": "#bebcbc",
+                        "surface-tint": "#e7c270",
+                        "on-tertiary-container": "#4c4c4b",
+                        "text-secondary": "#B3B3B3",
+                        "primary-fixed": "#ffdf9d",
+                        "primary-fixed-dim": "#e7c270",
+                        "gold-border-30": "rgba(221, 184, 103, 0.3)",
+                        "error": "#F44336",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface-bright": "#3a393a",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#281805",
+                        "secondary": "#e0c1a2",
+                        "on-tertiary": "#313030",
+                        "secondary-fixed-dim": "#e0c1a2",
+                        "primary-container": "#ddb867",
+                        "tertiary": "#dad8d7",
+                        "surface-container-lowest": "#0f0e0f",
+                        "on-surface-variant": "#d0c5b3",
+                        "on-primary-fixed": "#251a00",
+                        "secondary-container": "#58432b",
+                        "surface-container-highest": "#363435",
+                        "surface-container": "#211f20"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "list-item-min-height": "72px",
+                        "touch-target": "48px",
+                        "gutter": "16px",
+                        "card-padding": "16px",
+                        "screen-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "title-md": ["Tajawal"],
+                        "display-lg": ["Cairo"],
+                        "label-lg": ["Tajawal"],
+                        "display-md": ["Cairo"],
+                        "body-md": ["Tajawal"],
+                        "label-sm": ["Tajawal"],
+                        "headline-md": ["Cairo"],
+                        "body-lg": ["Tajawal"],
+                        "title-lg": ["Tajawal"],
+                        "headline-lg": ["Cairo"]
+                    },
+                    "fontSize": {
+                        "title-md": ["20px", {"lineHeight": "30px", "fontWeight": "700"}],
+                        "display-lg": ["40px", {"lineHeight": "44.8px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "21px", "fontWeight": "300"}],
+                        "display-md": ["35px", {"lineHeight": "40.25px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "20.8px", "fontWeight": "400"}],
+                        "label-sm": ["10px", {"lineHeight": "13px", "fontWeight": "300"}],
+                        "headline-md": ["23px", {"lineHeight": "29.44px", "fontWeight": "400"}],
+                        "body-lg": ["17px", {"lineHeight": "23.8px", "fontWeight": "500"}],
+                        "title-lg": ["22px", {"lineHeight": "27.94px", "fontWeight": "700"}],
+                        "headline-lg": ["25px", {"lineHeight": "31.25px", "fontWeight": "400"}],
+                        "headline-sm-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                        "label-sm-mobile": ["12px", {"lineHeight": "16px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0D0C0D;
+            font-family: 'Tajawal', sans-serif;
+            color: #FFFFFF;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ripple-gold:active {
+            background-image: radial-gradient(circle, rgba(251, 212, 128, 0.2) 0%, transparent 100%);
+        }
+        .gold-glow {
+            box-shadow: 0 0 15px rgba(221, 184, 103, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-background flex justify-between items-center px-gutter py-4">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:text-primary-fixed transition-colors active:scale-95 duration-150">menu</button>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-wider font-bold">ELDER BROTHER</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-95 duration-150">search</button>
+<div class="relative">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary-fixed transition-colors active:scale-95 duration-150">notifications</button>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full"></span>
+</div>
+</div>
+</header>
+<main class="mt-20 px-gutter">
+<!-- Greeting -->
+<section class="mb-8">
+<h2 class="font-headline-md text-headline-sm-mobile text-primary mb-2">مرحباً بك، أحمد</h2>
+<p class="font-body-md text-on-surface-variant">اختر السنة الأكاديمية لمتابعة رحلتك التعليمية</p>
+</section>
+<!-- Bento Grid for Academic Years -->
+<div class="grid grid-cols-2 md:grid-cols-2 gap-4">
+<!-- Year Card 1 -->
+<div class="bg-[#1A1A1A] border border-gold-border-30 rounded-xl p-6 flex flex-col items-center justify-center gap-4 transition-all hover:border-primary/50 group cursor-pointer active:scale-[0.98]">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-2 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary-container text-4xl">school</span>
+</div>
+<h3 class="font-title-md text-title-md text-white text-center">السنة الأولى</h3>
+<span class="font-label-sm text-on-surface-variant">١٢ مادة دراسية</span>
+</div>
+<!-- Year Card 2 -->
+<div class="bg-[#1A1A1A] border border-gold-border-30 rounded-xl p-6 flex flex-col items-center justify-center gap-4 transition-all hover:border-primary/50 group cursor-pointer active:scale-[0.98]">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-2 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary-container text-4xl">menu_book</span>
+</div>
+<h3 class="font-title-md text-title-md text-white text-center">السنة الثانية</h3>
+<span class="font-label-sm text-on-surface-variant">١٤ مادة دراسية</span>
+</div>
+<!-- Year Card 3 -->
+<div class="bg-[#1A1A1A] border border-gold-border-30 rounded-xl p-6 flex flex-col items-center justify-center gap-4 transition-all hover:border-primary/50 group cursor-pointer active:scale-[0.98]">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-2 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary-container text-4xl">history_edu</span>
+</div>
+<h3 class="font-title-md text-title-md text-white text-center">السنة الثالثة</h3>
+<span class="font-label-sm text-on-surface-variant">١٠ مواد دراسية</span>
+</div>
+<!-- Year Card 4 -->
+<div class="bg-[#1A1A1A] border border-gold-border-30 rounded-xl p-6 flex flex-col items-center justify-center gap-4 transition-all hover:border-primary/50 group cursor-pointer active:scale-[0.98]">
+<div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-2 group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary-container text-4xl">workspace_premium</span>
+</div>
+<h3 class="font-title-md text-title-md text-white text-center">السنة الرابعة</h3>
+<span class="font-label-sm text-on-surface-variant">مشروع التخرج</span>
+</div>
+</div>
+<!-- Featured Section -->
+<section class="mt-8 mb-4">
+<h3 class="font-title-lg text-title-lg text-primary mb-4">الكورسات الجديدة</h3>
+<div class="flex gap-4 overflow-x-auto pb-4 no-scrollbar">
+    <!-- Course Card 1 -->
+    <div class="min-w-[280px] bg-[#1A1A1A] border border-gold-border-30 rounded-xl overflow-hidden flex flex-col transition-all hover:border-primary/50 active:scale-[0.98] group">
+        <div class="relative h-36 w-full">
+            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&amp;fit=crop&amp;q=80&amp;w=800" alt="AI Course" class="w-full h-full object-cover">
+            <div class="absolute top-2 right-2 bg-primary text-on-primary px-2 py-0.5 rounded-full font-label-sm text-[10px] font-bold">جديد</div>
+        </div>
+        <div class="p-4">
+            <span class="text-primary font-label-sm text-[12px] mb-1 block">هندسة البرمجيات</span>
+            <h4 class="font-title-md text-white text-base line-clamp-1">دورة الذكاء الاصطناعي المتقدم</h4>
+        </div>
+    </div>
+    <!-- Course Card 2 -->
+    <div class="min-w-[280px] bg-[#1A1A1A] border border-gold-border-30 rounded-xl overflow-hidden flex flex-col transition-all hover:border-primary/50 active:scale-[0.98] group">
+        <div class="relative h-36 w-full">
+            <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&amp;fit=crop&amp;q=80&amp;w=800" alt="Web Dev" class="w-full h-full object-cover">
+            <div class="absolute top-2 right-2 bg-primary text-on-primary px-2 py-0.5 rounded-full font-label-sm text-[10px] font-bold">جديد</div>
+        </div>
+        <div class="p-4">
+            <span class="text-primary font-label-sm text-[12px] mb-1 block">تطوير الويب</span>
+            <h4 class="font-title-md text-white text-base line-clamp-1">بناء تطبيقات React الحديثة</h4>
+        </div>
+    </div>
+    <!-- Course Card 3 -->
+    <div class="min-w-[280px] bg-[#1A1A1A] border border-gold-border-30 rounded-xl overflow-hidden flex flex-col transition-all hover:border-primary/50 active:scale-[0.98] group">
+        <div class="relative h-36 w-full">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&amp;fit=crop&amp;q=80&amp;w=800" alt="Cybersecurity" class="w-full h-full object-cover">
+            <div class="absolute top-2 right-2 bg-primary text-on-primary px-2 py-0.5 rounded-full font-label-sm text-[10px] font-bold">جديد</div>
+        </div>
+        <div class="p-4">
+            <span class="text-primary font-label-sm text-[12px] mb-1 block">الأمن السيبراني</span>
+            <h4 class="font-title-md text-white text-base line-clamp-1">أساسيات حماية البيانات</h4>
+        </div>
+    </div>
+</div>
+</section>
+</main>
+<!-- FAB: QR Scanner -->
+<button class="fixed bottom-24 left-6 w-16 h-16 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center gold-glow z-40 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl font-bold">qr_code_scanner</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container rounded-t-xl border-t border-gold-border-30 shadow-[0_-4px_20px_rgba(221,184,103,0.1)]"><!-- Home (Active) -->
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home_app_logo</span>
+<span class="font-label-sm text-label-sm-mobile">الرئيسية</span>
+</button>
+<!-- My Courses -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-secondary-container/50 rounded-xl px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-label-sm text-label-sm-mobile">دوراتي</span>
+</button>
+<!-- Downloads -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-secondary-container/50 rounded-xl px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">download</span>
+<span class="font-label-sm text-label-sm-mobile">التنزيلات</span>
+</button>
+<!-- QR Scanner -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-secondary-container/50 rounded-xl px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+<span class="font-label-sm text-label-sm-mobile">ماسح QR</span>
+</button>
+<!-- Profile -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-secondary-container/50 rounded-xl px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm-mobile">حسابي</span>
+</button></nav>
+<script>
+        // Simple active state toggle for navigation demo
+        const navButtons = document.querySelectorAll('nav button');
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                navButtons.forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-on-primary-container', 'rounded-full');
+                    b.classList.add('text-on-surface-variant');
+                });
+                btn.classList.remove('text-on-surface-variant');
+                btn.classList.add('bg-primary-container', 'text-on-primary-container', 'rounded-full');
+            });
+        });
+
+        // Add haptic feedback simulation
+        const clickableItems = document.querySelectorAll('button, .cursor-pointer');
+        clickableItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if ('vibrate' in navigator) {
+                    navigator.vibrate(10);
+                }
+            });
+        });
+    </script>
+
+
+
+
+
+</body></html>

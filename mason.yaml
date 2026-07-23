@@ -1,0 +1,5 @@
+bricks:
+  app_bootstrap:
+    path: ../../mine/common_package/bricks/apps/app_bootstrap
+  feature:
+    path: ../../mine/common_package/bricks/features/feature
