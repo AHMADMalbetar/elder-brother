@@ -3,6 +3,7 @@ enum CourseFileType { pdf, docx }
 class MockCourseVideo {
   const MockCourseVideo({
     required this.id,
+    required this.backendId,
     required this.title,
     required this.duration,
     required this.thumbnailAsset,
@@ -13,9 +14,13 @@ class MockCourseVideo {
   });
 
   final String id;
+  final int backendId;
   final String title;
   final Duration duration;
   final String thumbnailAsset;
+
+  /// Kept only for local UI previews. Protected playback requests a fresh
+  /// signed URL using [backendId] and never persists this value.
   final String videoUrl;
   final int watchedSeconds;
   final bool isLocked;
@@ -24,7 +29,7 @@ class MockCourseVideo {
   double get watchProgress {
     final total = duration.inSeconds;
     if (total <= 0) return 0;
-    return (watchedSeconds / total).clamp(0.0, 1.0);
+    return (watchedSeconds / total).clamp(0.0, 1.0).toDouble();
   }
 
   MockCourseVideo copyWith({
@@ -33,6 +38,7 @@ class MockCourseVideo {
   }) {
     return MockCourseVideo(
       id: id,
+      backendId: backendId,
       title: title,
       duration: duration,
       thumbnailAsset: thumbnailAsset,
@@ -67,8 +73,7 @@ class MockCourseFile {
       };
 
   String get outputFileName =>
-      fileName ??
-      (type == CourseFileType.pdf ? '$id.pdf' : '$id.txt');
+      fileName ?? (type == CourseFileType.pdf ? '$id.pdf' : '$id.txt');
 }
 
 class MockCourseDetails {
@@ -119,7 +124,7 @@ class MockCourseDetails {
         heroAsset: details.heroAsset,
         progress: details.progress,
         videos: details.videos
-            .map((v) => v.copyWith(isLocked: false))
+            .map((video) => video.copyWith(isLocked: false))
             .toList(growable: false),
         files: details.files,
       );
@@ -135,9 +140,10 @@ class MockCourseDetails {
           'انطلق في رحلة استثنائية لاستكشاف أعماق الرياضيات المتقدمة. هذه الدورة مصممة خصيصاً للطلاب الطموحين الذين يسعون للتميز الأكاديمي. سنقوم بتغطية التكامل والاشتقاق المعقد، الميكانيكا الحيوية، والنظريات الرياضية الحديثة بأسلوب "الأخ الأكبر" الذي يضمن لك الفهم العميق والقدرة على التطبيق العملي الفوري في اختباراتك.',
       heroAsset: 'assets/stitch/course_details/hero.jpg',
       progress: 0.75,
-      videos: const [
+      videos: const <MockCourseVideo>[
         MockCourseVideo(
           id: 'v1',
+          backendId: 15,
           title: 'المحاضرة الأولى: مقدمة في التفاضل',
           duration: Duration(minutes: 45, seconds: 20),
           thumbnailAsset: 'assets/stitch/course_details/video_1.jpg',
@@ -147,6 +153,7 @@ class MockCourseDetails {
         ),
         MockCourseVideo(
           id: 'v2',
+          backendId: 16,
           title: 'المحاضرة الثانية: قوانين التكامل الأساسية',
           duration: Duration(minutes: 38, seconds: 15),
           thumbnailAsset: 'assets/stitch/course_details/video_2.jpg',
@@ -156,6 +163,7 @@ class MockCourseDetails {
         ),
         MockCourseVideo(
           id: 'v3',
+          backendId: 17,
           title: 'المحاضرة الثالثة: تطبيقات الميكانيكا',
           duration: Duration(minutes: 42),
           thumbnailAsset: 'assets/stitch/course_details/player_still.jpg',
@@ -164,7 +172,7 @@ class MockCourseDetails {
           lessonLabel: 'الدرس الثالث',
         ),
       ],
-      files: const [
+      files: const <MockCourseFile>[
         MockCourseFile(
           id: 'f1',
           title: 'ملخص المحاضرة الأولى - أساسيات الرياضيات',
@@ -193,7 +201,8 @@ class MockCourseDetails {
     );
   }
 
-  static final Map<String, MockCourseDetails> _catalog = {
+  static final Map<String, MockCourseDetails> _catalog =
+      <String, MockCourseDetails>{
     'course_math': _defaultDetails('course_math')._copyWith(
       title: 'دورة التصميم المعماري المتقدم',
       progress: 0.6,
@@ -222,10 +231,7 @@ class MockCourseDetails {
 }
 
 extension on MockCourseDetails {
-  MockCourseDetails _copyWith({
-    String? title,
-    double? progress,
-  }) {
+  MockCourseDetails _copyWith({String? title, double? progress}) {
     return MockCourseDetails(
       id: id,
       title: title ?? this.title,

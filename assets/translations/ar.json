@@ -122,7 +122,8 @@
     "video_count": "{} فيديو",
     "file_count": "{} ملفات",
     "duration_minutes": "{} دقيقة",
-    "download_started": "تمت إضافة العنصر إلى التنزيلات",
+    "download_started": "بدأ تنزيل الفيديو المحمي",
+    "download_completed": "اكتمل تنزيل الفيديو وتشفيره بنجاح",
     "file_opened": "تم فتح الملف",
     "file_open_failed": "تعذر فتح الملف",
     "player_lesson": "الدرس",
@@ -130,7 +131,6 @@
     "player_settings_soon": "إعدادات المشغل قريباً",
     "player_cc_soon": "الترجمة قريباً"
   },
-
   "qr_scanner": {
     "title": "ماسح الرمز",
     "hint": "ضع رمز QR داخل الإطار",
@@ -139,6 +139,23 @@
     "open_settings": "فعّل وصول الكاميرا من إعدادات الجهاز ثم عد إلى هذا التبويب",
     "scan_success": "تم المسح: {}",
     "torch_unavailable": "الفلاش غير متاح على هذا الجهاز"
+  },
+  "protected_video": {
+    "session_expired": "انتهت جلسة الدخول. يرجى تسجيل الدخول مجددًا.",
+    "subscription_required": "لا يوجد اشتراك فعال يسمح بتشغيل هذا الفيديو.",
+    "device_not_registered": "يجب تسجيل هذا الجهاز أولًا.",
+    "device_revoked": "تم إلغاء هذا الجهاز من الإدارة.",
+    "download_revoked": "تم إلغاء ترخيص الفيديو المحفوظ.",
+    "license_expired": "انتهت صلاحية تشغيل الفيديو بدون إنترنت.",
+    "ambiguous_create": "تعذر تأكيد إنشاء التنزيل. لن تتم إعادة المحاولة تلقائيًا لتجنب استهلاك ترخيص إضافي.",
+    "validation_error": "تعذر تنفيذ العملية بسبب قيود الجهاز أو التنزيل.",
+    "integrity_failed": "فشل التحقق من سلامة ملف الفيديو. يرجى بدء تنزيل جديد.",
+    "subscription_expired": "انتهى اشتراك الدورة وتم حذف النسخة المحفوظة.",
+    "device_revoked_deleted": "تم إلغاء هذا الجهاز وحذف الفيديوهات المحفوظة.",
+    "account_disabled": "تم تعطيل الحساب وحذف الفيديوهات المحفوظة.",
+    "subscription_revoked": "تم إلغاء الاشتراك ولم يعد الفيديو متاحًا بدون إنترنت.",
+    "key_missing": "مفتاح الفيديو المحفوظ غير متاح. احذف التنزيل وأعد تنزيله.",
+    "generic_error": "تعذر تنفيذ العملية. يرجى المحاولة لاحقًا."
   },
   "downloads": {
     "title": "مدير التنزيلات",
@@ -156,7 +173,26 @@
     "relative_days_ago": "قبل {} أيام",
     "relative_week_ago": "قبل أسبوع",
     "relative_weeks_ago": "قبل {} أسابيع",
-    "empty_videos": "لا توجد فيديوهات محملة حالياً",
-    "empty_files": "لا توجد ملفات محملة حالياً"
+    "empty_videos": "لا توجد فيديوهات محمية محفوظة حالياً",
+    "empty_files": "لا توجد ملفات محملة حالياً",
+    "status": "الحالة",
+    "offline_expiry": "انتهاء صلاحية الأوفلاين",
+    "sync_pending": "المحتوى مشفر وآمن، وتأكيد الخادم قيد إعادة المحاولة",
+    "play_offline": "تشغيل بدون إنترنت",
+    "state_downloading": "جارٍ تنزيل الملف المؤقت",
+    "state_verifying": "جارٍ التحقق من سلامة الملف",
+    "state_encrypting": "جارٍ تشفير الفيديو",
+    "state_syncing": "جارٍ تأكيد التشفير مع الخادم",
+    "state_ready": "جاهز للتشغيل الآمن",
+    "state_refreshing": "جارٍ تحديث الترخيص",
+    "state_revoked": "تم إلغاء الترخيص",
+    "state_failed": "فشل التنزيل",
+    "state_deleting": "جارٍ مزامنة الحذف",
+    "reason_subscription_expired": "انتهى اشتراك الدورة.",
+    "reason_device_revoked": "تم إلغاء هذا الجهاز من الإدارة.",
+    "reason_account_disabled": "تم تعطيل الحساب.",
+    "reason_subscription_revoked": "تم إلغاء الاشتراك.",
+    "reason_user_deleted": "تم حذف النسخة من هذا الجهاز.",
+    "reason_revoked": "لم يعد ترخيص الأوفلاين صالحًا."
   }
 }

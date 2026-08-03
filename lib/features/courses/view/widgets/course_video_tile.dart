@@ -12,17 +12,22 @@ class CourseVideoTile extends StatelessWidget {
     required this.video,
     required this.onTap,
     required this.onDownload,
+    this.downloadProgress,
+    this.isDownloaded = false,
   });
 
   final MockCourseVideo video;
   final VoidCallback onTap;
   final VoidCallback onDownload;
+  final double? downloadProgress;
+  final bool isDownloaded;
 
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     final textTheme = Theme.of(context).textTheme;
     final locked = video.isLocked;
+    final downloading = downloadProgress != null;
 
     final card = Material(
       color: colors.surfaceLight.withValues(alpha: 0.85),
@@ -34,7 +39,9 @@ class CourseVideoTile extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppTheme.radiusButton),
-            border: Border.all(color: colors.goldBorder30.withValues(alpha: 0.67)),
+            border: Border.all(
+              color: colors.goldBorder30.withValues(alpha: 0.67),
+            ),
           ),
           child: Row(
             children: [
@@ -79,7 +86,15 @@ class CourseVideoTile extends StatelessWidget {
                           ),
                         ],
                       ),
-                      if (video.watchedSeconds > 0) ...[
+                      if (downloading) ...[
+                        const SizedBox(height: 8),
+                        LinearProgressIndicator(
+                          value: downloadProgress!.clamp(0.0, 1.0).toDouble(),
+                          minHeight: 4,
+                          backgroundColor: colors.surfaceContainerHighest,
+                          color: colors.primary,
+                        ),
+                      ] else if (video.watchedSeconds > 0) ...[
                         const SizedBox(height: 8),
                         Row(
                           children: [
@@ -112,14 +127,31 @@ class CourseVideoTile extends StatelessWidget {
               const SizedBox(width: 8),
               if (locked)
                 Icon(Icons.lock_outline, color: colors.onSurfaceVariant)
+              else if (downloading)
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      value: downloadProgress,
+                      strokeWidth: 2,
+                      color: colors.primary,
+                    ),
+                  ),
+                )
               else
                 IconButton(
-                  onPressed: onDownload,
+                  onPressed: isDownloaded ? null : onDownload,
                   style: IconButton.styleFrom(
                     side: BorderSide(color: colors.goldBorder30),
                     foregroundColor: colors.primary,
                   ),
-                  icon: const Icon(Icons.download_outlined),
+                  icon: Icon(
+                    isDownloaded
+                        ? Icons.download_done_rounded
+                        : Icons.download_outlined,
+                  ),
                 ),
             ],
           ),
@@ -127,9 +159,7 @@ class CourseVideoTile extends StatelessWidget {
       ),
     );
 
-    if (locked) {
-      return Opacity(opacity: 0.6, child: card);
-    }
+    if (locked) return Opacity(opacity: 0.6, child: card);
     return card;
   }
 }
@@ -142,7 +172,6 @@ class _Thumbnail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-
     return ClipRRect(
       borderRadius: BorderRadius.circular(AppTheme.radiusInput),
       child: SizedBox(

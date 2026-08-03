@@ -7,7 +7,11 @@ import 'package:flutter/services.dart';
 import 'package:toastification/toastification.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../../core/di/injection.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../protected_video/playback/offline_range_server.dart';
+import '../../protected_video/services/offline_download_manager.dart';
+import '../../protected_video/services/protected_video_error_message.dart';
 import 'course_duration_format.dart';
 import 'widgets/course_video_player_controls.dart';
 
@@ -15,13 +19,19 @@ class CourseVideoPlayerParam {
   const CourseVideoPlayerParam({
     required this.title,
     required this.lessonLabel,
-    required this.videoUrl,
+    this.videoUrl,
+    this.offlineDownloadId,
+    this.protectedVideoId,
+    this.signedUrlExpiresAt,
     this.startAt = Duration.zero,
-  });
+  }) : assert(videoUrl != null || offlineDownloadId != null);
 
   final String title;
   final String lessonLabel;
-  final String videoUrl;
+  final String? videoUrl;
+  final String? offlineDownloadId;
+  final int? protectedVideoId;
+  final DateTime? signedUrlExpiresAt;
   final Duration startAt;
 }
 
@@ -37,15 +47,20 @@ class CourseVideoPlayerScreen extends StatefulWidget {
 }
 
 class _CourseVideoPlayerScreenState extends State<CourseVideoPlayerScreen> {
-  static const _speeds = [1.0, 1.25, 1.5, 2.0];
+  static const _speeds = <double>[1, 1.25, 1.5, 2];
 
   VideoPlayerController? _controller;
+  OfflinePlaybackSession? _offlineSession;
   bool _controlsVisible = true;
   bool _initialized = false;
   bool _hasError = false;
   int _speedIndex = 0;
   Timer? _hideTimer;
   bool _isLandscape = false;
+  String? _errorMessage;
+  DateTime? _onlineExpiresAt;
+  bool _refreshingSignedUrl = false;
+  DateTime? _nextSignedRefreshAttempt;
 
   CourseVideoPlayerParam get _param =>
       widget.param ??
@@ -59,15 +74,27 @@ class _CourseVideoPlayerScreenState extends State<CourseVideoPlayerScreen> {
   void initState() {
     super.initState();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-    _initPlayer();
+    unawaited(_initPlayer());
   }
 
   Future<void> _initPlayer() async {
-    final controller = VideoPlayerController.networkUrl(
-      Uri.parse(_param.videoUrl),
-    );
-    _controller = controller;
     try {
+      _onlineExpiresAt = _param.signedUrlExpiresAt;
+      Uri mediaUri;
+      final offlineId = _param.offlineDownloadId;
+      if (offlineId != null) {
+        _offlineSession = await getIt<OfflineDownloadManager>()
+            .openOfflinePlayback(offlineId);
+        mediaUri = _offlineSession!.uri;
+      } else {
+        mediaUri = Uri.parse(_param.videoUrl!);
+      }
+
+      final controller = VideoPlayerController.networkUrl(
+        mediaUri,
+        httpHeaders: _offlineSession?.headers ?? const <String, String>{},
+      );
+      _controller = controller;
       await controller.initialize();
       if (_param.startAt > Duration.zero &&
           _param.startAt < controller.value.duration) {
@@ -81,9 +108,12 @@ class _CourseVideoPlayerScreenState extends State<CourseVideoPlayerScreen> {
       });
       await controller.play();
       _scheduleHide();
-    } catch (_) {
+    } catch (error) {
+      await _offlineSession?.close();
+      _offlineSession = null;
       if (!mounted) return;
       setState(() {
+        _errorMessage = protectedVideoErrorMessage(error);
         _hasError = true;
         _initialized = false;
       });
@@ -91,7 +121,67 @@ class _CourseVideoPlayerScreenState extends State<CourseVideoPlayerScreen> {
   }
 
   void _onTick() {
+    final controller = _controller;
+    final expired = _onlineExpiresAt != null &&
+        !getIt<OfflineDownloadManager>()
+            .serverClock
+            .now()
+            .isBefore(_onlineExpiresAt!);
+    if ((controller?.value.hasError == true ||
+            (expired && controller?.value.isBuffering == true)) &&
+        _param.protectedVideoId != null &&
+        !_refreshingSignedUrl &&
+        (_nextSignedRefreshAttempt == null ||
+            !DateTime.now().toUtc().isBefore(_nextSignedRefreshAttempt!))) {
+      unawaited(_refreshSignedSession());
+    }
     if (mounted) setState(() {});
+  }
+
+  Future<void> _refreshSignedSession() async {
+    final videoId = _param.protectedVideoId;
+    if (videoId == null || _refreshingSignedUrl) return;
+    _refreshingSignedUrl = true;
+    final previous = _controller;
+    final resumeAt = previous?.value.position ?? Duration.zero;
+    try {
+      final session = await getIt<OfflineDownloadManager>()
+          .createOnlineSession(videoId);
+      final next = VideoPlayerController.networkUrl(session.playbackUrl);
+      await next.initialize();
+      if (resumeAt > Duration.zero && resumeAt < next.value.duration) {
+        await next.seekTo(resumeAt);
+      }
+      next.addListener(_onTick);
+      if (previous != null) {
+        await previous.pause();
+        previous.removeListener(_onTick);
+        await previous.dispose();
+      }
+      _controller = next;
+      _onlineExpiresAt = session.expiresAt;
+      _nextSignedRefreshAttempt = null;
+      if (mounted) {
+        setState(() {
+          _initialized = true;
+          _hasError = false;
+          _errorMessage = null;
+        });
+      }
+      await next.play();
+      _scheduleHide();
+    } catch (error) {
+      _nextSignedRefreshAttempt =
+          DateTime.now().toUtc().add(const Duration(seconds: 10));
+      if (mounted) {
+        setState(() {
+          _hasError = true;
+          _errorMessage = protectedVideoErrorMessage(error);
+        });
+      }
+    } finally {
+      _refreshingSignedUrl = false;
+    }
   }
 
   void _scheduleHide() {
@@ -146,21 +236,19 @@ class _CourseVideoPlayerScreenState extends State<CourseVideoPlayerScreen> {
   void _cycleSpeed() {
     final controller = _controller;
     if (controller == null || !_initialized) return;
-    setState(() {
-      _speedIndex = (_speedIndex + 1) % _speeds.length;
-    });
+    setState(() => _speedIndex = (_speedIndex + 1) % _speeds.length);
     controller.setPlaybackSpeed(_speeds[_speedIndex]);
     _scheduleHide();
   }
 
   Future<void> _toggleOrientation() async {
     if (_isLandscape) {
-      await SystemChrome.setPreferredOrientations(const [
+      await SystemChrome.setPreferredOrientations(const <DeviceOrientation>[
         DeviceOrientation.portraitUp,
       ]);
       setState(() => _isLandscape = false);
     } else {
-      await SystemChrome.setPreferredOrientations(const [
+      await SystemChrome.setPreferredOrientations(const <DeviceOrientation>[
         DeviceOrientation.landscapeLeft,
         DeviceOrientation.landscapeRight,
       ]);
@@ -183,8 +271,10 @@ class _CourseVideoPlayerScreenState extends State<CourseVideoPlayerScreen> {
     _hideTimer?.cancel();
     _controller?.removeListener(_onTick);
     _controller?.dispose();
+    final offlineSession = _offlineSession;
+    if (offlineSession != null) unawaited(offlineSession.close());
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-    SystemChrome.setPreferredOrientations(const [
+    SystemChrome.setPreferredOrientations(const <DeviceOrientation>[
       DeviceOrientation.portraitUp,
     ]);
     super.dispose();
@@ -221,7 +311,7 @@ class _CourseVideoPlayerScreenState extends State<CourseVideoPlayerScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(24),
                   child: Text(
-                    'courses.player_error'.tr(),
+                    _errorMessage ?? 'courses.player_error'.tr(),
                     textAlign: TextAlign.center,
                     style: const TextStyle(color: Colors.white),
                   ),

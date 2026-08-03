@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:common_package/common_package.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/di/injection.dart';
 import '../../../home/view/home_screen.dart';
+import '../../../protected_video/services/offline_download_manager.dart';
 import '../../../qr_scanner/view/qr_scanner_tab_screen.dart';
 import '../../navigation/main_tab_navigation.dart';
 import '../widgets/keep_alive_tab.dart';
@@ -19,18 +23,29 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   late final MainTabNavigation _tabNavigation;
   late final TabController _tabController;
+  late final OfflineDownloadManager _downloadManager;
   var _didReadRouteArgs = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _downloadManager = getIt<OfflineDownloadManager>();
+    unawaited(_downloadManager.synchronize());
     _tabNavigation = MainTabNavigation.instance;
     _tabNavigation.configureInitialState(index: _tabNavigation.currentIndex);
     _tabController = _tabNavigation.createController(vsync: this);
     _tabNavigation.attachController(_tabController);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_downloadManager.synchronize());
+    }
   }
 
   @override
@@ -50,6 +65,7 @@ class _MainScreenState extends State<MainScreen>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _tabNavigation.detachController(_tabController);
     _tabController.dispose();
     super.dispose();
@@ -61,11 +77,10 @@ class _MainScreenState extends State<MainScreen>
       body: TabBarView(
         controller: _tabController,
         physics: const NeverScrollableScrollPhysics(),
-        children: const [
+        children: const <Widget>[
           KeepAliveTab(child: HomeScreen()),
           KeepAliveTab(child: MyCoursesTabScreen()),
           KeepAliveTab(child: DownloadsTabScreen()),
-          // No KeepAlive: remount so mobile_scanner can auto-start cleanly.
           QrScannerTabScreen(),
           KeepAliveTab(child: ProfileTabScreen()),
         ],
