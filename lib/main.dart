@@ -5,6 +5,7 @@ import 'app.dart';
 import 'core/di/injection.dart';
 
 Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   final navigatorKey = GlobalKey<NavigatorState>();
 
   await bootstrapApp(

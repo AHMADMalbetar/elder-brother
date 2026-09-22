@@ -1,0 +1,11 @@
+PASS JSON parse: assets/translations/ar.json
+PASS JSON parse: assets/translations/en.json
+PASS YAML parse: pubspec.yaml
+PASS XML parse: android/app/src/main/AndroidManifest.xml
+PASS XML parse: android/app/src/main/res/xml/network_security_config.xml
+PASS XML parse: ios/Runner/Info.plist
+PASS Dart lexical delimiter check: 28 files
+PASS Arabic/English translation parity: 178 keys
+PASS literal translation references: 51 keys
+PASS security scan: no print/log calls or bearer header on signed downloads
+PASS offline transaction order: download → verify → encrypt → key → plaintext delete → encrypted hash → complete

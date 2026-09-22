@@ -212,9 +212,27 @@
     "media_unavailable": "This media is not available right now",
     "watch_offline": "Watch offline",
     "watch_online": "Watch online",
-    "downloaded": "Downloaded"
+    "downloaded": "Downloaded",
+    "download_completed": "Video downloaded and encrypted successfully"
   },
 
+  "protected_video": {
+    "session_expired": "Your session expired. Please sign in again.",
+    "subscription_required": "An active course subscription is required for this video.",
+    "device_not_registered": "This device must be registered first.",
+    "device_revoked": "This device was revoked by an administrator.",
+    "download_revoked": "The saved video license was revoked.",
+    "license_expired": "The offline playback license has expired.",
+    "ambiguous_create": "The download license could not be confirmed. It will not be created again automatically because that could consume another license slot.",
+    "validation_error": "The operation was blocked by a device or download limit.",
+    "integrity_failed": "The downloaded video failed its integrity check. Start a new download.",
+    "subscription_expired": "The course subscription expired and the saved copy was removed.",
+    "device_revoked_deleted": "This device was revoked and its saved videos were removed.",
+    "account_disabled": "The account was disabled and its saved videos were removed.",
+    "subscription_revoked": "The subscription was revoked and the video is no longer available offline.",
+    "key_missing": "The saved video key is unavailable. Delete the item and download it again.",
+    "generic_error": "The operation could not be completed. Please try again later."
+  },
   "qr_scanner": {
     "title": "QR Scanner",
     "hint": "Place the QR code inside the frame",
@@ -284,7 +302,26 @@
     "pdf_strike": "Strikethrough",
     "pdf_squiggly": "Squiggly",
     "pdf_note": "Sticky note",
-    "pdf_pan": "Pan"
+    "pdf_pan": "Pan",
+    "status": "Status",
+    "offline_expiry": "Offline expiry",
+    "sync_pending": "Content is encrypted and safe; server confirmation will retry",
+    "play_offline": "Play offline",
+    "state_downloading": "Downloading temporary media",
+    "state_verifying": "Verifying file integrity",
+    "state_encrypting": "Encrypting video",
+    "state_syncing": "Confirming encryption with server",
+    "state_ready": "Ready for protected playback",
+    "state_refreshing": "Refreshing license",
+    "state_revoked": "License revoked",
+    "state_failed": "Download failed",
+    "state_deleting": "Synchronizing deletion",
+    "reason_subscription_expired": "The course subscription expired.",
+    "reason_device_revoked": "This device was revoked by an administrator.",
+    "reason_account_disabled": "The account was disabled.",
+    "reason_subscription_revoked": "The subscription was revoked.",
+    "reason_user_deleted": "The local copy was deleted.",
+    "reason_revoked": "The offline license is no longer valid."
   },
   "security": {
     "checking": "Checking device security…",
