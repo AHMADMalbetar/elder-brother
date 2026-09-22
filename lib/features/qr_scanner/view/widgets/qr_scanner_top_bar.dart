@@ -31,17 +31,14 @@ class QrScannerTopBar extends StatelessWidget {
         ),
         child: Row(
           children: [
-            _ChromeButton(
-              icon: Icons.close,
-              onTap: onClose,
-            ),
+            _ChromeButton(icon: Icons.close, onTap: onClose),
             Expanded(
               child: Text(
                 'qr_scanner.title'.tr(),
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                      color: colors.primary,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.headlineLarge?.copyWith(color: colors.primary),
               ),
             ),
             _ChromeButton(

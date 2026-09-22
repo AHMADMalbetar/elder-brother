@@ -41,10 +41,7 @@ class CourseDetailsAppBar extends StatelessWidget
       actions: [
         IconButton(
           onPressed: onShare,
-          icon: Icon(
-            Icons.share_outlined,
-            color: colors.onSurfaceVariant,
-          ),
+          icon: Icon(Icons.share_outlined, color: colors.onSurfaceVariant),
         ),
         Padding(
           padding: const EdgeInsetsDirectional.only(end: AppTheme.gutter),

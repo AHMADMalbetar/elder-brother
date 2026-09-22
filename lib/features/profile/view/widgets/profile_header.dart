@@ -6,18 +6,21 @@ class ProfileHeader extends StatelessWidget {
   const ProfileHeader({
     super.key,
     required this.fullName,
-    required this.email,
-    required this.avatarAsset,
+    required this.subtitle,
+    this.avatarUrl,
+    this.avatarAsset = 'assets/stitch/profile/avatar.jpg',
   });
 
   final String fullName;
-  final String email;
+  final String subtitle;
+  final String? avatarUrl;
   final String avatarAsset;
 
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     final textTheme = Theme.of(context).textTheme;
+    final url = avatarUrl?.trim();
 
     return Column(
       children: [
@@ -30,18 +33,19 @@ class ProfileHeader extends StatelessWidget {
             border: Border.all(color: colors.brandGold, width: 2),
           ),
           child: ClipOval(
-            child: Image.asset(
-              avatarAsset,
-              fit: BoxFit.cover,
-              errorBuilder: (context, error, stackTrace) => ColoredBox(
-                color: colors.surfaceContainer,
-                child: Icon(
-                  Icons.person,
-                  size: 56,
-                  color: colors.brandGold.withValues(alpha: 0.7),
-                ),
-              ),
-            ),
+            child: url != null && url.isNotEmpty
+                ? Image.network(
+                    url,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) =>
+                        _fallback(colors),
+                  )
+                : Image.asset(
+                    avatarAsset,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) =>
+                        _fallback(colors),
+                  ),
           ),
         ),
         const SizedBox(height: 16),
@@ -55,13 +59,22 @@ class ProfileHeader extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          email,
+          subtitle,
           textAlign: TextAlign.center,
-          style: textTheme.bodyMedium?.copyWith(
-            color: colors.textSecondary,
-          ),
+          style: textTheme.bodyMedium?.copyWith(color: colors.textSecondary),
         ),
       ],
+    );
+  }
+
+  Widget _fallback(AppColors colors) {
+    return ColoredBox(
+      color: colors.surfaceContainer,
+      child: Icon(
+        Icons.person,
+        size: 56,
+        color: colors.brandGold.withValues(alpha: 0.7),
+      ),
     );
   }
 }

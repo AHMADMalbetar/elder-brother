@@ -17,14 +17,16 @@ class VerifyOtpUseCase implements UseCase<VerifyOtpModel, VerifyOtpParams> {
 }
 
 class VerifyOtpParams with Params {
-  VerifyOtpParams({required this.phone, required this.otp});
+  VerifyOtpParams({required this.phone, required this.otp, this.deviceName});
 
   final String phone;
   final String otp;
+  final String? deviceName;
 
   @override
   BodyMap getBody() => {
-        'phone': phone,
-        'otp': otp,
-      };
+    'phone': phone,
+    'otp': otp,
+    if (deviceName != null && deviceName!.isNotEmpty) 'deviceName': deviceName,
+  };
 }

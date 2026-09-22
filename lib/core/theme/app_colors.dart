@@ -138,135 +138,147 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color modalScrim;
   final Color cardShadow;
 
+  // Semantic aliases used by the three-palette design system. The legacy
+  // fields remain temporarily so existing feature widgets stay source
+  // compatible while the token migration is completed incrementally.
+  Color get brandAccent => brandGold;
+  Color get appBackground => brandDark;
+  Color get surfaceRaised => surfaceLight;
+  Color get accentBorder => goldBorder30;
+
   static AppColors of(BuildContext context) {
     return Theme.of(context).extension<AppColors>()!;
   }
 
-  /// Dark Imperial Mentorship palette.
-  static const dark = AppColors(
-    brandGold: Color(0xFFDDB867),
-    brandBrown: Color(0xFF4D3922),
-    brandDark: Color(0xFF0D0C0D),
-    surfaceLight: Color(0xFF1A1A1A),
-    inputFill: Color(0xFF1A1A1A),
-    primary: Color(0xFFFBD480),
-    onPrimary: Color(0xFF3F2E00),
-    primaryContainer: Color(0xFFDDB867),
-    onPrimaryContainer: Color(0xFF614800),
-    inversePrimary: Color(0xFF765A11),
-    primaryFixed: Color(0xFFFFDF9D),
-    primaryFixedDim: Color(0xFFE7C270),
-    onPrimaryFixed: Color(0xFF251A00),
-    onPrimaryFixedVariant: Color(0xFF5B4300),
-    secondary: Color(0xFFE0C1A2),
-    onSecondary: Color(0xFF3F2D17),
-    secondaryContainer: Color(0xFF58432B),
-    onSecondaryContainer: Color(0xFFCDB092),
-    secondaryFixed: Color(0xFFFDDBBD),
-    secondaryFixedDim: Color(0xFFE0C1A2),
-    onSecondaryFixed: Color(0xFF281805),
-    onSecondaryFixedVariant: Color(0xFF58432B),
-    tertiary: Color(0xFFDAD8D7),
-    onTertiary: Color(0xFF313030),
-    tertiaryContainer: Color(0xFFBEBCBC),
-    onTertiaryContainer: Color(0xFF4C4C4B),
-    tertiaryFixed: Color(0xFFE5E2E1),
-    tertiaryFixedDim: Color(0xFFC8C6C5),
-    onTertiaryFixed: Color(0xFF1C1B1B),
-    onTertiaryFixedVariant: Color(0xFF474746),
-    error: Color(0xFFF44336),
-    onError: Color(0xFF690005),
-    errorContainer: Color(0xFF93000A),
-    onErrorContainer: Color(0xFFFFDAD6),
-    success: Color(0xFF4CAF50),
-    warning: Color(0xFFFF9800),
-    background: Color(0xFF141314),
-    onBackground: Color(0xFFE6E1E2),
-    surface: Color(0xFF141314),
-    surfaceDim: Color(0xFF141314),
-    surfaceBright: Color(0xFF3A393A),
-    surfaceContainerLowest: Color(0xFF0F0E0F),
-    surfaceContainerLow: Color(0xFF1C1B1C),
-    surfaceContainer: Color(0xFF211F20),
-    surfaceContainerHigh: Color(0xFF2B292B),
-    surfaceContainerHighest: Color(0xFF363435),
-    surfaceVariant: Color(0xFF363435),
-    surfaceTint: Color(0xFFE7C270),
-    onSurface: Color(0xFFE6E1E2),
-    onSurfaceVariant: Color(0xFFD0C5B3),
-    inverseSurface: Color(0xFFE6E1E2),
-    inverseOnSurface: Color(0xFF323031),
-    outline: Color(0xFF998F7F),
-    outlineVariant: Color(0xFF4D4638),
-    textPrimary: Color(0xFFFFFFFF),
-    textSecondary: Color(0xFFB3B3B3),
-    goldBorder30: Color(0x4DDDB867),
-    modalScrim: Color(0x99000000),
-    cardShadow: Color(0x1ADDB867),
+  /// The four product palettes. The legacy [dark]/[light] getters below are
+  /// retained as compatibility aliases for feature code still being migrated.
+  static final AppColors focus = _createPalette(
+    background: const Color(0xFF1B1A17),
+    primary: const Color(0xFFF0A500),
+    onPrimary: const Color(0xFF1B1A17),
+    secondary: const Color(0xFFE6D5B8),
+    onSecondary: const Color(0xFF1B1A17),
+    text: const Color(0xFFE6D5B8),
+    brightness: Brightness.dark,
   );
 
-  /// Imperial Light palette (Stitch assets/27db8d1aed5d4bd6800e90e95daaa573).
-  static const light = AppColors(
-    brandGold: Color(0xFFDDB867),
-    brandBrown: Color(0xFF2D2A26),
-    brandDark: Color(0xFFFDF8F9),
-    surfaceLight: Color(0xFFFFFFFF),
-    inputFill: Color(0xFFF4F3F0),
-    primary: Color(0xFF765A11),
-    onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFDDB867),
-    onPrimaryContainer: Color(0xFF614800),
-    inversePrimary: Color(0xFFE7C270),
-    primaryFixed: Color(0xFFFFDF9D),
-    primaryFixedDim: Color(0xFFE7C270),
-    onPrimaryFixed: Color(0xFF251A00),
-    onPrimaryFixedVariant: Color(0xFF5B4300),
-    secondary: Color(0xFF625E59),
-    onSecondary: Color(0xFFFFFFFF),
-    secondaryContainer: Color(0xFFE5DED8),
-    onSecondaryContainer: Color(0xFF66625D),
-    secondaryFixed: Color(0xFFE8E1DB),
-    secondaryFixedDim: Color(0xFFCCC5BF),
-    onSecondaryFixed: Color(0xFF1E1B17),
-    onSecondaryFixedVariant: Color(0xFF4A4642),
-    tertiary: Color(0xFF645E4B),
-    onTertiary: Color(0xFFFFFFFF),
-    tertiaryContainer: Color(0xFFC5BCA5),
-    onTertiaryContainer: Color(0xFF514C39),
-    tertiaryFixed: Color(0xFFECE2C9),
-    tertiaryFixedDim: Color(0xFFCFC6AE),
-    onTertiaryFixed: Color(0xFF201B0C),
-    onTertiaryFixedVariant: Color(0xFF4C4634),
-    error: Color(0xFFBA1A1A),
-    onError: Color(0xFFFFFFFF),
-    errorContainer: Color(0xFFFFDAD6),
-    onErrorContainer: Color(0xFF93000A),
-    success: Color(0xFF4CAF50),
-    warning: Color(0xFFFF9800),
-    background: Color(0xFFFDF8F9),
-    onBackground: Color(0xFF1C1B1C),
-    surface: Color(0xFFFDF8F9),
-    surfaceDim: Color(0xFFDDD9DA),
-    surfaceBright: Color(0xFFFDF8F9),
-    surfaceContainerLowest: Color(0xFFFFFFFF),
-    surfaceContainerLow: Color(0xFFF7F2F3),
-    surfaceContainer: Color(0xFFF2EDEE),
-    surfaceContainerHigh: Color(0xFFECE7E8),
-    surfaceContainerHighest: Color(0xFFE6E1E2),
-    surfaceVariant: Color(0xFFE6E1E2),
-    surfaceTint: Color(0xFF765A11),
-    onSurface: Color(0xFF1C1B1C),
-    onSurfaceVariant: Color(0xFF4D4638),
-    inverseSurface: Color(0xFF323031),
-    inverseOnSurface: Color(0xFFF5EFF0),
-    outline: Color(0xFF7F7666),
-    outlineVariant: Color(0xFFD0C5B3),
-    textPrimary: Color(0xFF0D0C0D),
-    textSecondary: Color(0xFF625E59),
-    goldBorder30: Color(0x33DDB867),
-    modalScrim: Color(0x99000000),
-    cardShadow: Color(0x0A0D0C0D),
+  static final AppColors day = _createPalette(
+    background: const Color(0xFFF1F5F9),
+    primary: const Color(0xFF16325B),
+    onPrimary: const Color(0xFFF1F5F9),
+    secondary: const Color(0xFF227B94),
+    onSecondary: Colors.white,
+    text: const Color(0xFF16325B),
+    brightness: Brightness.light,
   );
+
+  static final AppColors night = _createPalette(
+    background: const Color(0xFF1E293B),
+    primary: const Color(0xFFA2D2C8),
+    onPrimary: const Color(0xFF1E293B),
+    secondary: const Color(0xFFF1F5F9),
+    onSecondary: const Color(0xFF1E293B),
+    text: const Color(0xFFF1F5F9),
+    brightness: Brightness.dark,
+  );
+
+  static final AppColors violet = _createPalette(
+    background: const Color(0xFFF6F4F9),
+    primary: const Color(0xFF2D233C),
+    onPrimary: const Color(0xFFF6F4F9),
+    secondary: const Color(0xFF705C82),
+    onSecondary: Colors.white,
+    text: const Color(0xFF2D233C),
+    brightness: Brightness.light,
+  );
+
+  static AppColors get dark => focus;
+  static AppColors get light => day;
+
+  static AppColors _createPalette({
+    required Color background,
+    required Color primary,
+    required Color onPrimary,
+    required Color secondary,
+    required Color onSecondary,
+    required Color text,
+    required Brightness brightness,
+  }) {
+    final seed = ColorScheme.fromSeed(
+      seedColor: primary,
+      brightness: brightness,
+    );
+    Color blend(Color overlay, double alpha) =>
+        Color.alphaBlend(overlay.withValues(alpha: alpha), background);
+    final isDark = brightness == Brightness.dark;
+    final raised = isDark ? blend(Colors.white, 0.06) : blend(primary, 0.04);
+    final low = isDark ? blend(Colors.white, 0.04) : blend(primary, 0.02);
+    final container = isDark ? blend(Colors.white, 0.10) : blend(primary, 0.06);
+    final high = isDark ? blend(Colors.white, 0.14) : blend(primary, 0.10);
+    final highest = isDark ? blend(Colors.white, 0.18) : blend(primary, 0.14);
+    final outline = isDark ? blend(text, 0.52) : blend(primary, 0.42);
+    return AppColors(
+      brandGold: primary,
+      brandBrown: outline,
+      brandDark: background,
+      surfaceLight: raised,
+      inputFill: low,
+      primary: primary,
+      onPrimary: onPrimary,
+      primaryContainer: primary,
+      onPrimaryContainer: onPrimary,
+      inversePrimary: seed.inversePrimary,
+      primaryFixed: seed.primaryFixed,
+      primaryFixedDim: seed.primaryFixedDim,
+      onPrimaryFixed: seed.onPrimaryFixed,
+      onPrimaryFixedVariant: seed.onPrimaryFixedVariant,
+      secondary: secondary,
+      onSecondary: onSecondary,
+      secondaryContainer: blend(secondary, 0.18),
+      onSecondaryContainer: text,
+      secondaryFixed: seed.secondaryFixed,
+      secondaryFixedDim: seed.secondaryFixedDim,
+      onSecondaryFixed: seed.onSecondaryFixed,
+      onSecondaryFixedVariant: seed.onSecondaryFixedVariant,
+      tertiary: secondary,
+      onTertiary: onSecondary,
+      tertiaryContainer: blend(secondary, 0.24),
+      onTertiaryContainer: text,
+      tertiaryFixed: seed.tertiaryFixed,
+      tertiaryFixedDim: seed.tertiaryFixedDim,
+      onTertiaryFixed: seed.onTertiaryFixed,
+      onTertiaryFixedVariant: seed.onTertiaryFixedVariant,
+      error: seed.error,
+      onError: seed.onError,
+      errorContainer: seed.errorContainer,
+      onErrorContainer: seed.onErrorContainer,
+      success: const Color(0xFF4CAF50),
+      warning: const Color(0xFFFF9800),
+      background: background,
+      onBackground: text,
+      surface: background,
+      surfaceDim: isDark ? blend(Colors.black, 0.10) : blend(primary, 0.08),
+      surfaceBright: isDark ? blend(Colors.white, 0.20) : background,
+      surfaceContainerLowest: isDark ? blend(Colors.black, 0.08) : background,
+      surfaceContainerLow: low,
+      surfaceContainer: container,
+      surfaceContainerHigh: high,
+      surfaceContainerHighest: highest,
+      surfaceVariant: highest,
+      surfaceTint: primary,
+      onSurface: text,
+      onSurfaceVariant: text,
+      inverseSurface: text,
+      inverseOnSurface: background,
+      outline: outline,
+      outlineVariant: isDark ? blend(text, 0.26) : blend(primary, 0.22),
+      textPrimary: text,
+      textSecondary: text.withValues(alpha: 0.72),
+      goldBorder30: primary.withValues(alpha: isDark ? 0.30 : 0.24),
+      modalScrim: Colors.black.withValues(alpha: 0.60),
+      cardShadow: Colors.black.withValues(alpha: isDark ? 0.24 : 0.10),
+    );
+  }
 
   @override
   AppColors copyWith({
@@ -411,33 +423,49 @@ class AppColors extends ThemeExtension<AppColors> {
       primary: lerpColor(primary, other.primary),
       onPrimary: lerpColor(onPrimary, other.onPrimary),
       primaryContainer: lerpColor(primaryContainer, other.primaryContainer),
-      onPrimaryContainer: lerpColor(onPrimaryContainer, other.onPrimaryContainer),
+      onPrimaryContainer: lerpColor(
+        onPrimaryContainer,
+        other.onPrimaryContainer,
+      ),
       inversePrimary: lerpColor(inversePrimary, other.inversePrimary),
       primaryFixed: lerpColor(primaryFixed, other.primaryFixed),
       primaryFixedDim: lerpColor(primaryFixedDim, other.primaryFixedDim),
       onPrimaryFixed: lerpColor(onPrimaryFixed, other.onPrimaryFixed),
-      onPrimaryFixedVariant:
-          lerpColor(onPrimaryFixedVariant, other.onPrimaryFixedVariant),
+      onPrimaryFixedVariant: lerpColor(
+        onPrimaryFixedVariant,
+        other.onPrimaryFixedVariant,
+      ),
       secondary: lerpColor(secondary, other.secondary),
       onSecondary: lerpColor(onSecondary, other.onSecondary),
-      secondaryContainer: lerpColor(secondaryContainer, other.secondaryContainer),
-      onSecondaryContainer:
-          lerpColor(onSecondaryContainer, other.onSecondaryContainer),
+      secondaryContainer: lerpColor(
+        secondaryContainer,
+        other.secondaryContainer,
+      ),
+      onSecondaryContainer: lerpColor(
+        onSecondaryContainer,
+        other.onSecondaryContainer,
+      ),
       secondaryFixed: lerpColor(secondaryFixed, other.secondaryFixed),
       secondaryFixedDim: lerpColor(secondaryFixedDim, other.secondaryFixedDim),
       onSecondaryFixed: lerpColor(onSecondaryFixed, other.onSecondaryFixed),
-      onSecondaryFixedVariant:
-          lerpColor(onSecondaryFixedVariant, other.onSecondaryFixedVariant),
+      onSecondaryFixedVariant: lerpColor(
+        onSecondaryFixedVariant,
+        other.onSecondaryFixedVariant,
+      ),
       tertiary: lerpColor(tertiary, other.tertiary),
       onTertiary: lerpColor(onTertiary, other.onTertiary),
       tertiaryContainer: lerpColor(tertiaryContainer, other.tertiaryContainer),
-      onTertiaryContainer:
-          lerpColor(onTertiaryContainer, other.onTertiaryContainer),
+      onTertiaryContainer: lerpColor(
+        onTertiaryContainer,
+        other.onTertiaryContainer,
+      ),
       tertiaryFixed: lerpColor(tertiaryFixed, other.tertiaryFixed),
       tertiaryFixedDim: lerpColor(tertiaryFixedDim, other.tertiaryFixedDim),
       onTertiaryFixed: lerpColor(onTertiaryFixed, other.onTertiaryFixed),
-      onTertiaryFixedVariant:
-          lerpColor(onTertiaryFixedVariant, other.onTertiaryFixedVariant),
+      onTertiaryFixedVariant: lerpColor(
+        onTertiaryFixedVariant,
+        other.onTertiaryFixedVariant,
+      ),
       error: lerpColor(error, other.error),
       onError: lerpColor(onError, other.onError),
       errorContainer: lerpColor(errorContainer, other.errorContainer),
@@ -449,15 +477,23 @@ class AppColors extends ThemeExtension<AppColors> {
       surface: lerpColor(surface, other.surface),
       surfaceDim: lerpColor(surfaceDim, other.surfaceDim),
       surfaceBright: lerpColor(surfaceBright, other.surfaceBright),
-      surfaceContainerLowest:
-          lerpColor(surfaceContainerLowest, other.surfaceContainerLowest),
-      surfaceContainerLow:
-          lerpColor(surfaceContainerLow, other.surfaceContainerLow),
+      surfaceContainerLowest: lerpColor(
+        surfaceContainerLowest,
+        other.surfaceContainerLowest,
+      ),
+      surfaceContainerLow: lerpColor(
+        surfaceContainerLow,
+        other.surfaceContainerLow,
+      ),
       surfaceContainer: lerpColor(surfaceContainer, other.surfaceContainer),
-      surfaceContainerHigh:
-          lerpColor(surfaceContainerHigh, other.surfaceContainerHigh),
-      surfaceContainerHighest:
-          lerpColor(surfaceContainerHighest, other.surfaceContainerHighest),
+      surfaceContainerHigh: lerpColor(
+        surfaceContainerHigh,
+        other.surfaceContainerHigh,
+      ),
+      surfaceContainerHighest: lerpColor(
+        surfaceContainerHighest,
+        other.surfaceContainerHighest,
+      ),
       surfaceVariant: lerpColor(surfaceVariant, other.surfaceVariant),
       surfaceTint: lerpColor(surfaceTint, other.surfaceTint),
       onSurface: lerpColor(onSurface, other.onSurface),

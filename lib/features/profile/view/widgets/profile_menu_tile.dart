@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/motion/app_motion.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 
@@ -25,39 +26,44 @@ class ProfileMenuTile extends StatelessWidget {
     final color = destructive ? colors.error : colors.brandGold;
     final textColor = destructive ? colors.error : colors.textPrimary;
 
-    return Material(
-      color: colors.surfaceLight,
-      borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-      child: InkWell(
-        onTap: onTap,
+    return AppPressable(
+      child: Material(
+        color: colors.surfaceLight,
         borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 72),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-            border: Border.all(
-              color: destructive
-                  ? colors.error.withValues(alpha: 0.25)
-                  : colors.goldBorder30,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 72),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppTheme.radiusCard),
+              border: Border.all(
+                color: destructive
+                    ? colors.error.withValues(alpha: 0.25)
+                    : colors.goldBorder30,
+              ),
             ),
-          ),
-          child: Row(
-            children: [
-              Icon(icon, color: color, size: 24),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Text(
-                  label,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: textColor,
-                    fontWeight: FontWeight.w600,
+            child: Row(
+              children: [
+                Icon(icon, color: color, size: 24),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    label,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: textColor,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
-              ),
-              if (showChevron)
-                Icon(Icons.chevron_right, color: color.withValues(alpha: 0.85)),
-            ],
+                if (showChevron)
+                  Icon(
+                    Icons.chevron_right,
+                    color: color.withValues(alpha: 0.85),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

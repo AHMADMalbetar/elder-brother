@@ -1,27 +1,34 @@
 import 'package:common_package/common_package.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-/// Persists and exposes [ThemeMode] (dark default; light opt-in).
-class ThemeCubit extends Cubit<ThemeMode> {
+import 'app_theme_preset.dart';
+
+/// Persists and exposes the app's four visual systems.
+class ThemeCubit extends Cubit<AppThemePreset> {
   ThemeCubit() : super(_readInitial());
 
   static const preferenceKey = 'theme_mode';
 
-  static ThemeMode _readInitial() {
+  bool get hasStoredPreference =>
+      SharedPreferencesHelper.getData(key: preferenceKey) != null;
+
+  static AppThemePreset _readInitial() {
     final raw = SharedPreferencesHelper.getData(key: preferenceKey);
-    if (raw == 'light') return ThemeMode.light;
-    return ThemeMode.dark;
+    return AppThemePresetX.fromStorage(raw) ?? AppThemePreset.focus;
   }
 
-  Future<void> setDark(bool isDark) async {
-    final mode = isDark ? ThemeMode.dark : ThemeMode.light;
-    emit(mode);
+  Future<void> setPreset(AppThemePreset preset) async {
+    emit(preset);
     await SharedPreferencesHelper.saveData(
       key: preferenceKey,
-      value: mode == ThemeMode.light ? 'light' : 'dark',
+      value: preset.storageValue,
     );
   }
 
-  Future<void> toggle() => setDark(state != ThemeMode.dark);
+  Future<void> setDark(bool isDark) =>
+      setPreset(isDark ? AppThemePreset.focus : AppThemePreset.day);
+
+  Future<void> toggle() => setPreset(
+    state == AppThemePreset.day ? AppThemePreset.focus : AppThemePreset.day,
+  );
 }

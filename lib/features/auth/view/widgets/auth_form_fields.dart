@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -6,11 +8,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 
 class AuthLabeledField extends StatelessWidget {
-  const AuthLabeledField({
-    super.key,
-    required this.label,
-    required this.child,
-  });
+  const AuthLabeledField({super.key, required this.label, required this.child});
 
   final String label;
   final Widget child;
@@ -24,9 +22,9 @@ class AuthLabeledField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                color: colors.brandGold,
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall?.copyWith(color: colors.brandGold),
         ),
         const SizedBox(height: 8),
         child,
@@ -124,10 +122,7 @@ class AuthPasswordField extends StatelessWidget {
       style: TextStyle(color: colors.textPrimary),
       decoration: _authDecoration(
         colors: colors,
-        prefixIcon: Icon(
-          Icons.lock_outline,
-          color: colors.onSurfaceVariant,
-        ),
+        prefixIcon: Icon(Icons.lock_outline, color: colors.onSurfaceVariant),
         suffixIcon: IconButton(
           onPressed: onToggleObscure,
           icon: Icon(
@@ -141,11 +136,7 @@ class AuthPasswordField extends StatelessWidget {
 }
 
 class AuthPhoneField extends StatelessWidget {
-  const AuthPhoneField({
-    super.key,
-    required this.controller,
-    this.validator,
-  });
+  const AuthPhoneField({super.key, required this.controller, this.validator});
 
   final TextEditingController controller;
   final String? Function(String?)? validator;
@@ -155,22 +146,33 @@ class AuthPhoneField extends StatelessWidget {
     final colors = AppColors.of(context);
 
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
           child: TextFormField(
             controller: controller,
             validator: validator,
             keyboardType: TextInputType.phone,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            textDirection: ui.TextDirection.ltr,
+            maxLength: 9,
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              LengthLimitingTextInputFormatter(9),
+            ],
             style: TextStyle(color: colors.textPrimary),
-            decoration: _authDecoration(
-              colors: colors,
-              hintText: 'auth.phone_hint'.tr(),
-              prefixIcon: Icon(
-                Icons.phone_outlined,
-                color: colors.onSurfaceVariant,
-              ),
-            ),
+            decoration:
+                _authDecoration(
+                  colors: colors,
+                  hintText: 'auth.phone_hint'.tr(),
+                  prefixIcon: Icon(
+                    Icons.phone_outlined,
+                    color: colors.onSurfaceVariant,
+                  ),
+                ).copyWith(
+                  counterStyle: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: colors.textSecondary),
+                ),
           ),
         ),
         const SizedBox(width: 10),
@@ -183,11 +185,15 @@ class AuthPhoneField extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppTheme.radiusInput),
             border: Border.all(color: colors.goldBorder30),
           ),
-          child: Text(
-            'auth.country_code'.tr(),
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: colors.textPrimary,
-                ),
+          child: Directionality(
+            key: const ValueKey('auth_country_code_direction'),
+            textDirection: ui.TextDirection.ltr,
+            child: Text(
+              'auth.country_code'.tr(),
+              style: Theme.of(
+                context,
+              ).textTheme.titleSmall?.copyWith(color: colors.textPrimary),
+            ),
           ),
         ),
       ],

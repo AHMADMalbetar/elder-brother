@@ -4,9 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:toastification/toastification.dart';
 
+import '../../../core/branding/app_brand_logo.dart';
+import '../../../core/device/device_name_helper.dart';
 import '../../../core/di/injection.dart';
+import '../../../core/motion/app_motion.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
+import '../domain/usecases/register_use_case.dart';
 import 'manager/bloc/auth_bloc.dart';
 import 'widgets/auth_form_fields.dart';
 
@@ -22,6 +26,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameController = TextEditingController();
   final _phoneController = TextEditingController();
+  final _telegramController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
   bool _agreeTerms = false;
@@ -30,13 +35,47 @@ class _RegisterScreenState extends State<RegisterScreen> {
   void dispose() {
     _nameController.dispose();
     _phoneController.dispose();
+    _telegramController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
-  // TODO(dev): Restore API register via AuthBloc when backend is ready.
-  void _submit() {
-    context.pushRouteAndRemoveUntil('/main');
+  String _formattedPhone(String raw) {
+    final digits = raw.trim().replaceAll(RegExp(r'\D'), '');
+    return '+963$digits';
+  }
+
+  String? _phoneValidator(String? value) {
+    final digits = value?.trim().replaceAll(RegExp(r'\D'), '') ?? '';
+    if (digits.isEmpty) return 'auth.required_field'.tr();
+    if (digits.length != 9) return 'auth.invalid_phone'.tr();
+    return null;
+  }
+
+  Future<void> _submit(AuthBloc bloc) async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    if (!_agreeTerms) {
+      AppToast.showToast(
+        context: context,
+        message: 'auth.accept_terms'.tr(),
+        type: ToastificationType.warning,
+      );
+      return;
+    }
+    final deviceName = await DeviceNameHelper.resolve();
+    if (!mounted) return;
+
+    bloc.add(
+      RegisterEvent(
+        params: RegisterParams(
+          fullName: _nameController.text.trim(),
+          phone: _formattedPhone(_phoneController.text),
+          telegramUsername: _telegramController.text.trim(),
+          password: _passwordController.text,
+          deviceName: deviceName,
+        ),
+      ),
+    );
   }
 
   @override
@@ -64,7 +103,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 message: 'auth.register_success'.tr(),
                 type: ToastificationType.success,
               );
-              context.pushRouteAndRemoveUntil('/verification');
+              context.pushRouteAndRemoveUntil('/waiting-activation');
             case BlocStatus.init:
             case null:
               break;
@@ -90,12 +129,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       Center(
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(16),
-                          child: const AppImage.asset(
-                            'assets/auth/logo.png',
-                            width: 72,
-                            height: 72,
-                            fit: BoxFit.cover,
-                          ),
+                          child: const AppBrandLogo(width: 72, height: 72),
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -121,10 +155,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         child: AuthTextField(
                           controller: _nameController,
                           prefixIcon: Icons.person_outline,
-                          validator: (v) =>
-                              (v == null || v.trim().isEmpty)
-                                  ? 'auth.required_field'.tr()
-                                  : null,
+                          validator: (v) => (v == null || v.trim().isEmpty)
+                              ? 'auth.required_field'.tr()
+                              : null,
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -132,10 +165,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         label: 'auth.phone'.tr(),
                         child: AuthPhoneField(
                           controller: _phoneController,
-                          validator: (v) =>
-                              (v == null || v.trim().isEmpty)
-                                  ? 'auth.required_field'.tr()
-                                  : null,
+                          validator: _phoneValidator,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      AuthLabeledField(
+                        label: 'auth.telegram_username'.tr(),
+                        child: AuthTextField(
+                          controller: _telegramController,
+                          prefixIcon: Icons.telegram,
+                          hintText: 'auth.telegram_hint'.tr(),
+                          validator: (v) => (v == null || v.trim().isEmpty)
+                              ? 'auth.required_field'.tr()
+                              : null,
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -147,10 +189,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           onToggleObscure: () => setState(
                             () => _obscurePassword = !_obscurePassword,
                           ),
-                          validator: (v) =>
-                              (v == null || v.isEmpty)
-                                  ? 'auth.required_field'.tr()
-                                  : null,
+                          validator: (v) => (v == null || v.isEmpty)
+                              ? 'auth.required_field'.tr()
+                              : null,
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -173,9 +214,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         ],
                       ),
                       const SizedBox(height: 16),
-                      FilledButton(
-                        onPressed: _submit,
-                        child: Text('auth.create_account_btn'.tr()),
+                      AppPressable(
+                        child: FilledButton(
+                          onPressed: state.registerStatus == BlocStatus.loading
+                              ? null
+                              : () => _submit(context.read<AuthBloc>()),
+                          child: Text('auth.create_account_btn'.tr()),
+                        ),
                       ),
                       const SizedBox(height: 20),
                       Row(

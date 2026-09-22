@@ -41,6 +41,8 @@ app.*.symbols
 
 # Obfuscation related
 app.*.map.json
+/security-symbols/
+/split-debug-info/
 
 # Android Studio will place build artifacts here
 /android/app/debug

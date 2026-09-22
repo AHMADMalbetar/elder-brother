@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/motion/app_motion.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class MainBottomNavBar extends StatelessWidget {
@@ -23,6 +24,11 @@ class MainBottomNavBar extends StatelessWidget {
       labelKey: 'main.nav_my_courses',
       icon: Icons.auto_stories_outlined,
       selectedIcon: Icons.auto_stories,
+    ),
+    _NavItem(
+      labelKey: 'main.nav_study_space',
+      icon: Icons.folder_copy_outlined,
+      selectedIcon: Icons.folder_copy,
     ),
     _NavItem(
       labelKey: 'main.nav_downloads',
@@ -52,9 +58,7 @@ class MainBottomNavBar extends StatelessWidget {
           decoration: BoxDecoration(
             color: colors.surfaceContainer,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
-            border: Border(
-              top: BorderSide(color: colors.goldBorder30),
-            ),
+            border: Border(top: BorderSide(color: colors.goldBorder30)),
             boxShadow: [
               BoxShadow(
                 color: colors.brandGold.withValues(alpha: 0.1),
@@ -66,7 +70,7 @@ class MainBottomNavBar extends StatelessWidget {
           child: SafeArea(
             top: false,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
               child: Row(
                 children: [
                   for (var i = 0; i < _items.length; i++)
@@ -98,40 +102,72 @@ class MainBottomNavBar extends StatelessWidget {
     final color = selected
         ? colors.onPrimaryContainer
         : colors.onSurfaceVariant;
+    final duration = AppMotion.duration(context, AppMotion.standard);
 
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(999),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          decoration: BoxDecoration(
-            color: selected ? colors.primaryContainer : Colors.transparent,
-            borderRadius: BorderRadius.circular(999),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                selected ? item.selectedIcon : item.icon,
-                size: 22,
-                color: color,
-              ),
-              const SizedBox(height: 2),
-              Text(
-                item.labelKey.tr(),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: color,
-                      fontSize: 10,
-                      height: 1.3,
+    return AppPressable(
+      pressedScale: 0.97,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(999),
+          child: AnimatedContainer(
+            duration: duration,
+            curve: AppMotion.enterCurve,
+            padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 3),
+            decoration: BoxDecoration(
+              color: selected ? colors.primaryContainer : Colors.transparent,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AnimatedScale(
+                  scale: selected ? 1.06 : 1,
+                  duration: duration,
+                  curve: AppMotion.enterCurve,
+                  child: AnimatedSwitcher(
+                    duration: duration,
+                    switchInCurve: AppMotion.enterCurve,
+                    switchOutCurve: AppMotion.exitCurve,
+                    transitionBuilder: (child, animation) => FadeTransition(
+                      opacity: animation,
+                      child: ScaleTransition(
+                        scale: Tween<double>(
+                          begin: 0.92,
+                          end: 1,
+                        ).animate(animation),
+                        child: child,
+                      ),
                     ),
-              ),
-            ],
+                    child: Icon(
+                      selected ? item.selectedIcon : item.icon,
+                      key: ValueKey(selected),
+                      size: 22,
+                      color: color,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 1),
+                AnimatedDefaultTextStyle(
+                  duration: duration,
+                  curve: AppMotion.enterCurve,
+                  style:
+                      Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: color,
+                        fontSize: 9,
+                        height: 1.15,
+                      ) ??
+                      const TextStyle(),
+                  child: Text(
+                    item.labelKey.tr(),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -17,14 +17,16 @@ class LoginUseCase implements UseCase<LoginModel, LoginParams> {
 }
 
 class LoginParams with Params {
-  LoginParams({required this.phone, required this.password});
+  LoginParams({required this.phone, required this.password, this.deviceName});
 
   final String phone;
   final String password;
+  final String? deviceName;
 
   @override
   BodyMap getBody() => {
-        'phone': phone,
-        'password': password,
-      };
+    'phone': phone,
+    'password': password,
+    if (deviceName != null && deviceName!.isNotEmpty) 'device_name': deviceName,
+  };
 }

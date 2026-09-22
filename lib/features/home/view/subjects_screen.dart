@@ -1,22 +1,23 @@
 import 'package:common_package/common_package.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:toastification/toastification.dart';
 
+import '../../../core/di/injection.dart';
+import '../../../core/motion/app_motion.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../courses/view/course_details_screen.dart';
-import '../data/mock_home.dart';
+import '../../courses/view/courses_screen.dart';
+import '../data/models/subject_model.dart';
+import 'manager/bloc/home_bloc.dart';
 import 'widgets/subject_list_tile.dart';
 
 class SubjectsScreenParam {
-  const SubjectsScreenParam({
-    required this.yearId,
-    required this.yearTitleKey,
-  });
+  const SubjectsScreenParam({required this.yearId, required this.yearTitle});
 
   final String yearId;
-  final String yearTitleKey;
+  final String yearTitle;
 }
 
 @AutoRoutePage(path: '/subjects')
@@ -31,15 +32,15 @@ class SubjectsScreen extends StatefulWidget {
 
 class _SubjectsScreenState extends State<SubjectsScreen> {
   final _searchController = TextEditingController();
-  late final List<MockSubject> _allSubjects;
-  late List<MockSubject> _filteredSubjects;
+  late final HomeBloc _homeBloc;
+  late final int _yearId;
 
   @override
   void initState() {
     super.initState();
-    final yearId = widget.param?.yearId ?? MockHome.years.first.id;
-    _allSubjects = MockHome.subjectsForYear(yearId);
-    _filteredSubjects = _allSubjects;
+    _yearId = int.tryParse(widget.param?.yearId ?? '') ?? 0;
+    _homeBloc = getIt<HomeBloc>()
+      ..add(LoadSubjectsEvent(academicYearId: _yearId));
     _searchController.addListener(_onSearchChanged);
   }
 
@@ -48,36 +49,21 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
     _searchController
       ..removeListener(_onSearchChanged)
       ..dispose();
+    _homeBloc.close();
     super.dispose();
   }
 
   void _onSearchChanged() {
-    final query = _searchController.text.trim().toLowerCase();
-    setState(() {
-      if (query.isEmpty) {
-        _filteredSubjects = _allSubjects;
-        return;
-      }
-      _filteredSubjects = _allSubjects.where((subject) {
-        return subject.titleKey.tr().toLowerCase().contains(query);
-      }).toList();
-    });
+    final query = _searchController.text.trim();
+    _homeBloc.add(LoadSubjectsEvent(academicYearId: _yearId, q: query));
   }
 
-  void _comingSoon() {
-    AppToast.showToast(
-      context: context,
-      message: 'profile.coming_soon'.tr(),
-      type: ToastificationType.info,
-    );
-  }
-
-  void _openCourseDetails(MockSubject subject) {
+  void _openCourses(SubjectModel subject) {
     context.pushRoute(
-      '/course-details',
-      arguments: CourseDetailsScreenParam(
-        courseId: subject.id,
-        isSubscribed: false,
+      '/courses',
+      arguments: CoursesScreenParam(
+        subjectId: subject.idString,
+        subjectTitle: subject.title,
       ),
     );
   }
@@ -85,86 +71,99 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
-    final titleKey = widget.param?.yearTitleKey ?? 'home.year_1';
+    final title = widget.param?.yearTitle ?? '';
     final textTheme = Theme.of(context).textTheme;
 
-    return Scaffold(
-      backgroundColor: colors.brandDark,
-      appBar: AppBar(
-        backgroundColor: colors.background,
-        title: Text(
-          titleKey.tr(),
-          style: textTheme.headlineLarge?.copyWith(
-            color: colors.primary,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        centerTitle: false,
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).maybePop(),
-          icon: Icon(Icons.arrow_back, color: colors.primary),
-        ),
-        actions: [
-          IconButton(
-            onPressed: _comingSoon,
-            icon: Icon(Icons.notifications_outlined, color: colors.primary),
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppTheme.gutter,
-              AppTheme.gutter,
-              AppTheme.gutter,
-              8,
-            ),
-            child: TextField(
-              controller: _searchController,
-              decoration: InputDecoration(
-                hintText: 'home.subjects_search_hint'.tr(),
-                prefixIcon: Icon(
-                  Icons.search,
-                  color: colors.onSurfaceVariant,
-                ),
-                filled: true,
-                fillColor: colors.surfaceContainerLow,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-                  borderSide: BorderSide(color: colors.secondaryContainer),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-                  borderSide: BorderSide(color: colors.secondaryContainer),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(AppTheme.radiusCard),
-                  borderSide: BorderSide(color: colors.primary, width: 2),
+    return BlocProvider.value(
+      value: _homeBloc,
+      child: BlocConsumer<HomeBloc, HomeState>(
+        listenWhen: (p, c) =>
+            p.subjectsStatus != c.subjectsStatus &&
+            c.subjectsStatus == BlocStatus.failed,
+        listener: (context, state) {
+          AppToast.showToast(
+            context: context,
+            message: state.errorMessage ?? 'profile.load_failed'.tr(),
+            type: ToastificationType.error,
+          );
+        },
+        builder: (context, state) {
+          final subjects = state.subjects;
+
+          return Scaffold(
+            backgroundColor: colors.brandDark,
+            appBar: AppBar(
+              backgroundColor: colors.background,
+              title: Text(
+                title,
+                style: textTheme.headlineLarge?.copyWith(
+                  color: colors.primary,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
-          ),
-          Expanded(
-            child: ListView.separated(
-              padding: const EdgeInsets.fromLTRB(
-                AppTheme.gutter,
-                8,
-                AppTheme.gutter,
-                24,
-              ),
-              itemCount: _filteredSubjects.length,
-              separatorBuilder: (context, index) => const SizedBox(height: 8),
-              itemBuilder: (context, index) {
-                final subject = _filteredSubjects[index];
-                return SubjectListTile(
-                  subject: subject,
-                  onTap: () => _openCourseDetails(subject),
-                );
-              },
+            body: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppTheme.screenMargin,
+                    8,
+                    AppTheme.screenMargin,
+                    8,
+                  ),
+                  child: TextField(
+                    controller: _searchController,
+                    decoration: InputDecoration(
+                      hintText: 'home.subjects_search_hint'.tr(),
+                      prefixIcon: const Icon(Icons.search),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: AppMotionSwitcher(
+                    child:
+                        state.subjectsStatus == BlocStatus.loading &&
+                            subjects.isEmpty
+                        ? const Center(
+                            key: ValueKey('subjects-loading'),
+                            child: CircularProgressIndicator(),
+                          )
+                        : RefreshIndicator(
+                            key: const ValueKey('subjects-content'),
+                            onRefresh: () async {
+                              _homeBloc.add(
+                                LoadSubjectsEvent(academicYearId: _yearId),
+                              );
+                              await Future<void>.delayed(
+                                const Duration(milliseconds: 300),
+                              );
+                            },
+                            child: ListView.separated(
+                              padding: const EdgeInsets.fromLTRB(
+                                AppTheme.screenMargin,
+                                8,
+                                AppTheme.screenMargin,
+                                32,
+                              ),
+                              itemCount: subjects.length,
+                              separatorBuilder: (_, index) =>
+                                  const SizedBox(height: 12),
+                              itemBuilder: (context, index) {
+                                final subject = subjects[index];
+                                return SubjectListTile(
+                                  key: ValueKey(subject.idString),
+                                  subject: subject,
+                                  onTap: () => _openCourses(subject),
+                                );
+                              },
+                            ),
+                          ),
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
+          );
+        },
       ),
     );
   }

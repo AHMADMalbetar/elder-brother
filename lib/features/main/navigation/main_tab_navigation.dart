@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/motion/app_motion.dart';
+
 class MainTabNavigation {
   MainTabNavigation._();
 
   static final MainTabNavigation instance = MainTabNavigation._();
-  static const int tabCount = 5;
+  static const int tabCount = 6;
 
   TabController? _controller;
   int _initialIndex = 0;
@@ -15,7 +17,10 @@ class MainTabNavigation {
 
   TabController? get controller => _controller;
 
-  static const int qrTabIndex = 3;
+  static const int studySpaceTabIndex = 2;
+  static const int downloadsTabIndex = 3;
+  static const int qrTabIndex = 4;
+  static const int profileTabIndex = 5;
 
   bool get isQrTabSelected => currentIndex == qrTabIndex;
 
@@ -44,12 +49,16 @@ class MainTabNavigation {
     }
   }
 
-  bool jumpToTab(int index) {
+  bool jumpToTab(int index, {Duration duration = AppMotion.standard}) {
     _initialIndex = _sanitizeIndex(index);
     final controller = _controller;
     if (controller == null) return false;
     if (controller.index == _initialIndex) return true;
-    controller.animateTo(_initialIndex);
+    controller.animateTo(
+      _initialIndex,
+      duration: duration,
+      curve: AppMotion.enterCurve,
+    );
     return true;
   }
 

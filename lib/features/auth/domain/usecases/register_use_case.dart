@@ -20,17 +20,24 @@ class RegisterParams with Params {
   RegisterParams({
     required this.fullName,
     required this.phone,
+    required this.telegramUsername,
     required this.password,
+    this.deviceName,
   });
 
   final String fullName;
   final String phone;
+  final String telegramUsername;
   final String password;
+  final String? deviceName;
 
   @override
   BodyMap getBody() => {
-        'full_name': fullName,
-        'phone': phone,
-        'password': password,
-      };
+    'full_name': fullName,
+    'phone': phone,
+    'telegram_username': telegramUsername,
+    'password': password,
+    'password_confirmation': password,
+    if (deviceName != null && deviceName!.isNotEmpty) 'device_name': deviceName,
+  };
 }

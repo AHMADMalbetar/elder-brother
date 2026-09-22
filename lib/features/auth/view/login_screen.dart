@@ -4,9 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:toastification/toastification.dart';
 
+import '../../../core/branding/app_brand_logo.dart';
+import '../../../core/device/device_name_helper.dart';
 import '../../../core/di/injection.dart';
+import '../../../core/motion/app_motion.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
+import '../domain/usecases/login_use_case.dart';
 import 'manager/bloc/auth_bloc.dart';
 import 'widgets/auth_form_fields.dart';
 
@@ -31,9 +35,55 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  // TODO(dev): Restore API login via AuthBloc when backend is ready.
-  void _submit() {
-    context.pushRouteAndRemoveUntil('/main');
+  String _formattedPhone(String raw) {
+    final digits = raw.trim().replaceAll(RegExp(r'\D'), '');
+    return '+963$digits';
+  }
+
+  String? _phoneValidator(String? value) {
+    final digits = value?.trim().replaceAll(RegExp(r'\D'), '') ?? '';
+    if (digits.isEmpty) return 'auth.required_field'.tr();
+    if (digits.length != 9) return 'auth.invalid_phone'.tr();
+    return null;
+  }
+
+  Future<void> _submit(AuthBloc bloc) async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    final deviceName = await DeviceNameHelper.resolve();
+    if (!mounted) return;
+
+    bloc.add(
+      LoginEvent(
+        params: LoginParams(
+          phone: _formattedPhone(_phoneController.text),
+          password: _passwordController.text,
+          deviceName: deviceName,
+        ),
+      ),
+    );
+  }
+
+  void _routeAfterLogin(BuildContext context, AuthState state) {
+    final next = state.login?.nextAction;
+    switch (next) {
+      case 'open_app':
+        context.pushRouteAndRemoveUntil('/main');
+      case 'await_admin_approval':
+      case 'show_rejection':
+        context.pushRouteAndRemoveUntil('/waiting-activation');
+      default:
+        final user = state.login?.user;
+        if (user?.approved == true) {
+          context.pushRouteAndRemoveUntil('/main');
+        } else if (user?.pending == true || user?.rejected == true) {
+          context.pushRouteAndRemoveUntil('/waiting-activation');
+        } else {
+          // A successful response without a known account state cannot be
+          // safely treated as pending. Keep the user on an explicit retry
+          // screen until /me can confirm the account.
+          context.pushRouteAndRemoveUntil('/auth-verification-unavailable');
+        }
+    }
   }
 
   @override
@@ -61,7 +111,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 message: 'auth.login_success'.tr(),
                 type: ToastificationType.success,
               );
-              context.pushRouteAndRemoveUntil('/main');
+              _routeAfterLogin(context, state);
             case BlocStatus.init:
             case null:
               break;
@@ -87,12 +137,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       Center(
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(16),
-                          child: const AppImage.asset(
-                            'assets/auth/logo.png',
-                            width: 96,
-                            height: 96,
-                            fit: BoxFit.cover,
-                          ),
+                          child: const AppBrandLogo(width: 96, height: 96),
                         ),
                       ),
                       const SizedBox(height: 32),
@@ -117,10 +162,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         label: 'auth.phone'.tr(),
                         child: AuthPhoneField(
                           controller: _phoneController,
-                          validator: (v) =>
-                              (v == null || v.trim().isEmpty)
-                                  ? 'auth.required_field'.tr()
-                                  : null,
+                          validator: _phoneValidator,
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -132,10 +174,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           onToggleObscure: () => setState(
                             () => _obscurePassword = !_obscurePassword,
                           ),
-                          validator: (v) =>
-                              (v == null || v.isEmpty)
-                                  ? 'auth.required_field'.tr()
-                                  : null,
+                          validator: (v) => (v == null || v.isEmpty)
+                              ? 'auth.required_field'.tr()
+                              : null,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -152,16 +193,20 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                       const SizedBox(height: 16),
-                      FilledButton(
-                        onPressed: _submit,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text('auth.login'.tr()),
-                            const SizedBox(width: 8),
-                            const Icon(Icons.login, size: 20),
-                          ],
+                      AppPressable(
+                        child: FilledButton(
+                          onPressed: state.loginStatus == BlocStatus.loading
+                              ? null
+                              : () => _submit(context.read<AuthBloc>()),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text('auth.login'.tr()),
+                              const SizedBox(width: 8),
+                              const Icon(Icons.login, size: 20),
+                            ],
+                          ),
                         ),
                       ),
                       const SizedBox(height: 24),

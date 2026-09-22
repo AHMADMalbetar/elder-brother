@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/motion/app_motion.dart';
 import '../../../../core/theme/app_colors.dart';
 
 /// Animated gold corner brackets and scan line for the 250×250 window.
 class QrScanFrame extends StatefulWidget {
-  const QrScanFrame({
-    super.key,
-    this.size = 250,
-  });
+  const QrScanFrame({super.key, this.size = 250, this.detected = false});
 
   final double size;
+  final bool detected;
 
   @override
   State<QrScanFrame> createState() => _QrScanFrameState();
@@ -20,6 +19,7 @@ class _QrScanFrameState extends State<QrScanFrame>
   late final AnimationController _pulseController;
   late final AnimationController _scanLineController;
   late final Animation<double> _pulseOpacity;
+  var _motionEnabled = false;
 
   @override
   void initState() {
@@ -27,16 +27,46 @@ class _QrScanFrameState extends State<QrScanFrame>
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 2),
-    )..repeat(reverse: true);
+    );
 
-    _pulseOpacity = Tween<double>(begin: 1, end: 0.6).animate(
+    _pulseOpacity = Tween<double>(begin: 1, end: 0.82).animate(
       CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
     );
 
     _scanLineController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 2500),
-    )..repeat();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _syncMotion();
+  }
+
+  @override
+  void didUpdateWidget(covariant QrScanFrame oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.detected != widget.detected) _syncMotion();
+  }
+
+  void _syncMotion() {
+    final shouldAnimate = !AppMotion.reduceMotion(context) && !widget.detected;
+    if (_motionEnabled == shouldAnimate) return;
+    _motionEnabled = shouldAnimate;
+
+    if (shouldAnimate) {
+      _pulseController.repeat(reverse: true);
+      _scanLineController.repeat();
+    } else {
+      _pulseController
+        ..stop()
+        ..value = 0;
+      _scanLineController
+        ..stop()
+        ..value = 0;
+    }
   }
 
   @override
@@ -50,54 +80,86 @@ class _QrScanFrameState extends State<QrScanFrame>
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
 
-    return SizedBox(
-      width: widget.size,
-      height: widget.size,
-      child: AnimatedBuilder(
-        animation: Listenable.merge([_pulseController, _scanLineController]),
-        builder: (context, _) {
-          final lineY = _scanLineController.value * widget.size;
-          final lineOpacity = 1 - (2 * (_scanLineController.value - 0.5).abs());
+    return AnimatedScale(
+      scale: widget.detected ? 0.985 : 1,
+      duration: AppMotion.duration(context, AppMotion.micro),
+      curve: AppMotion.enterCurve,
+      child: SizedBox(
+        width: widget.size,
+        height: widget.size,
+        child: AnimatedBuilder(
+          animation: Listenable.merge([_pulseController, _scanLineController]),
+          builder: (context, _) {
+            final lineY = _scanLineController.value * widget.size;
+            final lineOpacity =
+                1 - (2 * (_scanLineController.value - 0.5).abs());
 
-          return Stack(
-            clipBehavior: Clip.none,
-            children: [
-              FadeTransition(
-                opacity: _pulseOpacity,
-                child: CustomPaint(
-                  size: Size(widget.size, widget.size),
-                  painter: _CornerBracketsPainter(color: colors.primary),
-                ),
-              ),
-              Positioned(
-                top: lineY,
-                left: 0,
-                right: 0,
-                child: Opacity(
-                  opacity: lineOpacity.clamp(0.2, 1),
-                  child: Container(
-                    height: 2,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          Colors.transparent,
-                          colors.primary,
-                          Colors.transparent,
-                        ],
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: colors.primary.withValues(alpha: 0.7),
-                          blurRadius: 15,
-                        ),
-                      ],
-                    ),
+            return Stack(
+              clipBehavior: Clip.none,
+              children: [
+                FadeTransition(
+                  opacity: _pulseOpacity,
+                  child: CustomPaint(
+                    size: Size(widget.size, widget.size),
+                    painter: _CornerBracketsPainter(color: colors.primary),
                   ),
                 ),
-              ),
-            ],
-          );
-        },
+                if (_motionEnabled)
+                  Positioned(
+                    top: lineY,
+                    left: 0,
+                    right: 0,
+                    child: Opacity(
+                      opacity: lineOpacity.clamp(0.12, 0.72),
+                      child: Container(
+                        height: 2,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Colors.transparent,
+                              colors.primary,
+                              Colors.transparent,
+                            ],
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: colors.primary.withValues(alpha: 0.35),
+                              blurRadius: 8,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                Center(
+                  child: AnimatedSwitcher(
+                    duration: AppMotion.duration(context, AppMotion.micro),
+                    transitionBuilder: (child, animation) => FadeTransition(
+                      opacity: animation,
+                      child: ScaleTransition(scale: animation, child: child),
+                    ),
+                    child: widget.detected
+                        ? Container(
+                            key: const ValueKey('qr-detected'),
+                            width: 52,
+                            height: 52,
+                            decoration: BoxDecoration(
+                              color: colors.primary,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              Icons.check_rounded,
+                              color: colors.onPrimary,
+                              size: 32,
+                            ),
+                          )
+                        : const SizedBox.shrink(key: ValueKey('qr-scanning')),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

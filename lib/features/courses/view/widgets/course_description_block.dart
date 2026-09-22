@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/motion/app_motion.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class CourseDescriptionBlock extends StatefulWidget {
@@ -55,9 +56,10 @@ class _CourseDescriptionBlockState extends State<CourseDescriptionBlock> {
               height: 1.5,
             ),
           ),
-          crossFadeState:
-              _expanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-          duration: const Duration(milliseconds: 200),
+          crossFadeState: _expanded
+              ? CrossFadeState.showSecond
+              : CrossFadeState.showFirst,
+          duration: AppMotion.duration(context, AppMotion.standard),
         ),
         const SizedBox(height: 8),
         InkWell(
@@ -66,17 +68,11 @@ class _CourseDescriptionBlockState extends State<CourseDescriptionBlock> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                _expanded
-                    ? 'courses.read_less'.tr()
-                    : 'courses.read_more'.tr(),
-                style: textTheme.titleMedium?.copyWith(
-                  color: colors.primary,
-                ),
+                _expanded ? 'courses.read_less'.tr() : 'courses.read_more'.tr(),
+                style: textTheme.titleMedium?.copyWith(color: colors.primary),
               ),
               Icon(
-                _expanded
-                    ? Icons.keyboard_arrow_up
-                    : Icons.keyboard_arrow_down,
+                _expanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
                 color: colors.primary,
                 size: 20,
               ),

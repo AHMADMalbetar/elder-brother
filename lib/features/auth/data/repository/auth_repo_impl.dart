@@ -7,6 +7,8 @@ import '../../domain/usecases/login_use_case.dart';
 import '../../domain/usecases/register_use_case.dart';
 import '../../domain/usecases/verify_otp_use_case.dart';
 import '../models/login_model.dart';
+import '../models/logout_model.dart';
+import '../models/me_model.dart';
 import '../models/register_model.dart';
 import '../models/verify_otp_model.dart';
 import '../source/auth_remote_data_source.dart';
@@ -36,5 +38,15 @@ class AuthRepoImpl with HandlingException implements AuthRepo {
     return wrapHandlingException(
       tryCall: () => authRemoteDataSource.verifyOtp(params),
     );
+  }
+
+  @override
+  DataResponse<MeModel> getMe() {
+    return wrapHandlingException(tryCall: authRemoteDataSource.getMe);
+  }
+
+  @override
+  DataResponse<LogoutModel> logout() {
+    return wrapHandlingException(tryCall: authRemoteDataSource.logout);
   }
 }

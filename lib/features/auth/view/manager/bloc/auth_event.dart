@@ -19,3 +19,7 @@ class VerifyOtpEvent extends AuthEvent {
 
   final VerifyOtpParams params;
 }
+
+class GetMeEvent extends AuthEvent {}
+
+class LogoutEvent extends AuthEvent {}

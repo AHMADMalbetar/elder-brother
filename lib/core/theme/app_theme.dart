@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../motion/app_motion.dart';
 import 'app_colors.dart';
+import 'app_theme_preset.dart';
 import 'app_typography.dart';
 
-/// Light and dark [ThemeData] matching Stitch Imperial Mentorship / Imperial Light.
+/// Material 3 themes for the four Elder Brother visual systems.
 abstract final class AppTheme {
   static const double radiusButton = 12;
   static const double radiusInput = 12;
@@ -18,25 +20,33 @@ abstract final class AppTheme {
   /// Min height for primary actions; fits [titleMedium] + padding without clipping.
   static const double buttonHeight = 56;
 
-  static ThemeData get dark => _build(
-        colors: AppColors.dark,
-        brightness: Brightness.dark,
-        textTheme: AppTypography.darkTextTheme(),
-        systemOverlayStyle: SystemUiOverlayStyle.light,
-        primaryButtonForeground: AppColors.dark.brandDark,
-        outlinedBorder: AppColors.dark.brandBrown,
-        cardElevation: 0,
-      );
+  static ThemeData forPreset(
+    AppThemePreset preset, {
+    Locale locale = const Locale('ar'),
+  }) {
+    final colors = switch (preset) {
+      AppThemePreset.focus => AppColors.focus,
+      AppThemePreset.day => AppColors.day,
+      AppThemePreset.night => AppColors.night,
+      AppThemePreset.violet => AppColors.violet,
+    };
+    final brightness = preset.brightness;
+    return _build(
+      colors: colors,
+      brightness: brightness,
+      textTheme: AppTypography.build(locale: locale, colors: colors),
+      systemOverlayStyle: brightness == Brightness.dark
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
+      primaryButtonForeground: colors.onPrimary,
+      outlinedBorder: colors.brandAccent,
+      cardElevation: brightness == Brightness.light ? 2 : 0,
+    );
+  }
 
-  static ThemeData get light => _build(
-        colors: AppColors.light,
-        brightness: Brightness.light,
-        textTheme: AppTypography.lightTextTheme(),
-        systemOverlayStyle: SystemUiOverlayStyle.dark,
-        primaryButtonForeground: AppColors.light.onPrimary,
-        outlinedBorder: AppColors.light.brandGold,
-        cardElevation: 2,
-      );
+  /// Compatibility getters for callers and existing widget tests.
+  static ThemeData get dark => forPreset(AppThemePreset.focus);
+  static ThemeData get light => forPreset(AppThemePreset.day);
 
   static ThemeData _build({
     required AppColors colors,
@@ -91,13 +101,23 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: colors.brandDark,
+      scaffoldBackgroundColor: colors.appBackground,
       canvasColor: colors.surface,
       textTheme: textTheme,
       primaryTextTheme: textTheme,
       extensions: <ThemeExtension<dynamic>>[colors],
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: <TargetPlatform, PageTransitionsBuilder>{
+          TargetPlatform.android: AppPageTransitionsBuilder(),
+          TargetPlatform.iOS: AppPageTransitionsBuilder(),
+          TargetPlatform.macOS: AppPageTransitionsBuilder(),
+          TargetPlatform.windows: AppPageTransitionsBuilder(),
+          TargetPlatform.linux: AppPageTransitionsBuilder(),
+          TargetPlatform.fuchsia: AppPageTransitionsBuilder(),
+        },
+      ),
       appBarTheme: AppBarTheme(
-        backgroundColor: colors.brandDark,
+        backgroundColor: colors.appBackground,
         foregroundColor: colors.textPrimary,
         elevation: 0,
         centerTitle: true,
@@ -113,7 +133,7 @@ abstract final class AppTheme {
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radiusCard),
-          side: BorderSide(color: colors.goldBorder30),
+          side: BorderSide(color: colors.accentBorder),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -165,12 +185,8 @@ abstract final class AppTheme {
           horizontal: 16,
           vertical: 14,
         ),
-        hintStyle: textTheme.bodyMedium?.copyWith(
-          color: colors.textSecondary,
-        ),
-        labelStyle: textTheme.titleSmall?.copyWith(
-          color: colors.textSecondary,
-        ),
+        hintStyle: textTheme.bodyMedium?.copyWith(color: colors.textSecondary),
+        labelStyle: textTheme.titleSmall?.copyWith(color: colors.textSecondary),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusInput),
           borderSide: BorderSide(color: outlinedBorder),
@@ -181,10 +197,7 @@ abstract final class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusInput),
-          borderSide: BorderSide(
-            color: colors.primaryContainer,
-            width: 2,
-          ),
+          borderSide: BorderSide(color: colors.primaryContainer, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusInput),
@@ -199,21 +212,17 @@ abstract final class AppTheme {
         backgroundColor: Colors.transparent,
         selectedColor: colors.primaryContainer,
         disabledColor: colors.surfaceContainer,
-        labelStyle: textTheme.labelMedium?.copyWith(
-          color: colors.textPrimary,
-        ),
+        labelStyle: textTheme.labelMedium?.copyWith(color: colors.textPrimary),
         secondaryLabelStyle: textTheme.labelMedium?.copyWith(
           color: primaryButtonForeground,
         ),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        shape: StadiumBorder(
-          side: BorderSide(color: outlinedBorder),
-        ),
+        shape: StadiumBorder(side: BorderSide(color: outlinedBorder)),
         side: BorderSide(color: outlinedBorder),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: colors.surfaceLight,
-        modalBackgroundColor: colors.surfaceLight,
+        backgroundColor: colors.surfaceRaised,
+        modalBackgroundColor: colors.surfaceRaised,
         modalBarrierColor: colors.modalScrim,
         showDragHandle: true,
         shape: const RoundedRectangleBorder(
@@ -226,7 +235,7 @@ abstract final class AppTheme {
         backgroundColor: colors.surfaceLight,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radiusCard),
-          side: BorderSide(color: colors.goldBorder30),
+          side: BorderSide(color: colors.accentBorder),
         ),
         titleTextStyle: textTheme.headlineMedium?.copyWith(
           color: colors.textPrimary,

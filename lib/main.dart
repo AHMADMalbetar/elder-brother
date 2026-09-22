@@ -15,10 +15,7 @@ Future<void> main() async {
       enableNotifications: false,
       fallbackLocale: const Locale('ar'),
       startLocale: const Locale('ar'),
-      supportedLocales: const <Locale>[
-        Locale('en'),
-        Locale('ar'),
-      ],
+      supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
       translationsAssetPath: 'assets/translations',
       fcmTokenKey: 'fcm_token',
     ),

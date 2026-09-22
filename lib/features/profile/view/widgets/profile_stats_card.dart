@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/motion/app_motion.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 
@@ -32,19 +33,15 @@ class ProfileStatsCard extends StatelessWidget {
           children: [
             Expanded(
               child: _StatColumn(
-                value: '$coursesCount',
+                value: coursesCount,
                 label: 'profile.courses'.tr(),
                 textTheme: textTheme,
               ),
             ),
-            VerticalDivider(
-              width: 1,
-              thickness: 1,
-              color: colors.goldBorder30,
-            ),
+            VerticalDivider(width: 1, thickness: 1, color: colors.goldBorder30),
             Expanded(
               child: _StatColumn(
-                value: '$hoursCount',
+                value: hoursCount,
                 label: 'profile.hours'.tr(),
                 textTheme: textTheme,
               ),
@@ -63,7 +60,7 @@ class _StatColumn extends StatelessWidget {
     required this.textTheme,
   });
 
-  final String value;
+  final int value;
   final String label;
   final TextTheme textTheme;
 
@@ -73,19 +70,22 @@ class _StatColumn extends StatelessWidget {
 
     return Column(
       children: [
-        Text(
-          value,
-          style: textTheme.headlineMedium?.copyWith(
-            color: colors.brandGold,
-            fontWeight: FontWeight.w700,
+        TweenAnimationBuilder<double>(
+          tween: Tween<double>(begin: 0, end: value.toDouble()),
+          duration: AppMotion.duration(context, AppMotion.standard),
+          curve: AppMotion.enterCurve,
+          builder: (context, animatedValue, _) => Text(
+            '${animatedValue.round()}',
+            style: textTheme.headlineMedium?.copyWith(
+              color: colors.brandGold,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
         const SizedBox(height: 4),
         Text(
           label,
-          style: textTheme.bodyMedium?.copyWith(
-            color: colors.textSecondary,
-          ),
+          style: textTheme.bodyMedium?.copyWith(color: colors.textSecondary),
         ),
       ],
     );

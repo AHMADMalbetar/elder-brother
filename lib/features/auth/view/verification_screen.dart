@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:common_package/common_package.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:toastification/toastification.dart';
 
 import '../../../core/di/injection.dart';
+import '../../../core/motion/app_motion.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../domain/auth_session.dart';
@@ -88,9 +90,14 @@ class _VerificationScreenState extends State<VerificationScreen> {
       );
       return;
     }
+    final deviceName = Platform.isIOS ? 'iOS phone' : 'Android phone';
     bloc.add(
       VerifyOtpEvent(
-        params: VerifyOtpParams(phone: _phone, otp: _otp),
+        params: VerifyOtpParams(
+          phone: _phone,
+          otp: _otp,
+          deviceName: deviceName,
+        ),
       ),
     );
   }
@@ -120,7 +127,14 @@ class _VerificationScreenState extends State<VerificationScreen> {
                 message: 'auth.verify_success'.tr(),
                 type: ToastificationType.success,
               );
-              context.pushRouteAndRemoveUntil('/main');
+              final status = AuthSession.lastKnownAccountStatus;
+              if (status == 'pending' || status == 'rejected') {
+                context.pushRouteAndRemoveUntil('/waiting-activation');
+              } else {
+                context.pushRouteAndRemoveUntil(
+                  '/auth-verification-unavailable',
+                );
+              }
             case BlocStatus.init:
             case null:
               break;
@@ -135,9 +149,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
               backgroundColor: colors.brandDark,
               title: Text(
                 'auth.brand_ar'.tr(),
-                style: textTheme.titleLarge?.copyWith(
-                  color: colors.brandGold,
-                ),
+                style: textTheme.titleLarge?.copyWith(color: colors.brandGold),
               ),
               leading: IconButton(
                 onPressed: () => context.pushRouteAndRemoveUntil('/login'),
@@ -222,8 +234,8 @@ class _VerificationScreenState extends State<VerificationScreen> {
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(10),
-                                  borderSide: const BorderSide(
-                                    color: Colors.blueAccent,
+                                  borderSide: BorderSide(
+                                    color: colors.primary,
                                     width: 1.5,
                                   ),
                                 ),
@@ -295,16 +307,20 @@ class _VerificationScreenState extends State<VerificationScreen> {
                     const SizedBox(height: 28),
                     SizedBox(
                       width: double.infinity,
-                      child: FilledButton(
-                        onPressed: () => _submit(context.read<AuthBloc>()),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text('auth.verify_now'.tr()),
-                            const SizedBox(width: 8),
-                            const Icon(Icons.arrow_back, size: 18),
-                          ],
+                      child: AppPressable(
+                        child: FilledButton(
+                          onPressed: state.verifyOtpStatus == BlocStatus.loading
+                              ? null
+                              : () => _submit(context.read<AuthBloc>()),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text('auth.verify_now'.tr()),
+                              const SizedBox(width: 8),
+                              const Icon(Icons.arrow_back, size: 18),
+                            ],
+                          ),
                         ),
                       ),
                     ),
